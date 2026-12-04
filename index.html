@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>St Romero's Thinking and Working Scientifically</title>
+<style>
+  :root {
+    --red-primary: #B91C1C;
+    --red-bright: #DC2626;
+    --red-dark: #7F1D1D;
+    --red-soft: #FEE2E2;
+    --red-soft-text: #991B1B;
+    --bg-page: #F4F4F5;
+    --bg-surface: #FFFFFF;
+    --bg-surface-2: #FAFAFA;
+    --bg-header: #111111;
+    --text-main: #18181B;
+    --text-muted: #52525B;
+    --border-color: #E4E4E7;
+    --shadow: 0 4px 14px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 28px rgba(0,0,0,0.14);
+    --badge-bio: #15803D;
+    --badge-chem: #1D4ED8;
+    --badge-phys: #7E22CE;
+    --badge-gen: #3F3F46;
+    --radius: 12px;
+  }
+  [data-theme="dark"] {
+    --bg-page: #09090B;
+    --bg-surface: #18181B;
+    --bg-surface-2: #27272A;
+    --bg-header: #000000;
+    --text-main: #F4F4F5;
+    --text-muted: #A1A1AA;
+    --border-color: #3F3F46;
+    --red-soft: #450A0A;
+    --red-soft-text: #FCA5A5;
+    --shadow: 0 4px 16px rgba(0,0,0,0.45);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.65);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.5;
+    min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  /* Header */
+  header {
+    background: var(--bg-header);
+    color: #FFFFFF;
+    border-bottom: 4px solid var(--red-bright);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .brand-crest {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--red-bright), var(--red-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.15rem;
+    letter-spacing: -0.5px;
+    border: 2px solid rgba(255,255,255,0.2);
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    line-height: 1.2;
+  }
+  .brand-sub {
+    font-size: 0.75rem;
+    color: #D4D4D8;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2px;
+  }
+  .bank-pill {
+    background: var(--red-primary);
+    color: #FFF;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  /* Navigation */
+  .nav-tabs {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    background: transparent;
+    color: #D4D4D8;
+    border: 1px solid transparent;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.1); color: #FFF; }
+  .nav-btn.active {
+    background: var(--red-bright);
+    color: #FFF;
+  }
+  .pack-badge {
+    background: #FFFFFF;
+    color: var(--red-dark);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+  .hdr-action-btn {
+    background: #27272A;
+    color: #F4F4F5;
+    border: 1px solid #3F3F46;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .hdr-action-btn:hover { background: #3F3F46; border-color: #71717A; }
+  .hdr-action-btn.primary { background: var(--red-primary); border-color: var(--red-bright); }
+  .hdr-action-btn.primary:hover { background: var(--red-bright); }
+
+  /* Main Container */
+  main {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3rem;
+  }
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  /* Filter Panel */
+  .panel {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.25rem;
+  }
+  .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  .filter-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+  }
+  select, input[type="text"], textarea {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-family: inherit;
+  }
+  select:focus, input[type="text"]:focus, textarea:focus {
+    outline: 2px solid var(--red-bright);
+    border-color: var(--red-bright);
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-color);
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .btn {
+    padding: 0.55rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .btn:hover { border-color: var(--red-bright); color: var(--red-bright); }
+  .btn-red {
+    background: var(--red-primary);
+    color: #FFFFFF;
+    border-color: var(--red-primary);
+  }
+  .btn-red:hover { background: var(--red-bright); border-color: var(--red-bright); color: #FFFFFF; }
+  .btn-dark {
+    background: #18181B;
+    color: #FFFFFF;
+    border-color: #18181B;
+  }
+  [data-theme="dark"] .btn-dark { background: #3F3F46; border-color: #52525B; }
+  .btn-dark:hover { background: #27272A; color: #FFFFFF; }
+  .btn-sm { padding: 0.38rem 0.7rem; font-size: 0.78rem; }
+  .match-info {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* Flashcards Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.25rem;
+  }
+  .flashcard-wrap {
+    perspective: 1200px;
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+  }
+  .flashcard {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-top: 5px solid var(--red-primary);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .card-back {
+    transform: rotateY(180deg);
+    border-top-color: #18181B;
+    background: var(--bg-surface);
+  }
+  [data-theme="dark"] .card-back { border-top-color: #F4F4F5; }
+  .card-header {
+    padding: 0.8rem 1rem 0.55rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-surface-2);
+  }
+  .badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .b-strand { background: var(--red-soft); color: var(--red-soft-text); }
+  .b-year { background: #18181B; color: #FFF; }
+  [data-theme="dark"] .b-year { background: #3F3F46; }
+  .b-bio { background: var(--badge-bio); color: #FFF; }
+  .b-chem { background: var(--badge-chem); color: #FFF; }
+  .b-phys { background: var(--badge-phys); color: #FFF; }
+  .b-gen { background: var(--badge-gen); color: #FFF; }
+  .b-sub {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    width: 100%;
+    margin-top: 2px;
+  }
+
+  .card-body {
+    padding: 1rem 1.1rem;
+    flex: 1;
+    overflow-y: auto;
+    font-size: 0.94rem;
+  }
+  .equation-box {
+    background: var(--red-soft);
+    color: var(--red-soft-text);
+    border-left: 4px solid var(--red-bright);
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    margin-bottom: 0.75rem;
+  }
+  .equation-label {
+    display: block;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.85;
+    margin-bottom: 2px;
+  }
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.6rem 0;
+    font-size: 0.82rem;
+  }
+  .mini-table th, .mini-table td {
+    border: 1px solid var(--border-color);
+    padding: 4px 7px;
+    text-align: center;
+  }
+  .mini-table th { background: var(--bg-surface-2); font-weight: 700; }
+
+  .starter-box {
+    margin-top: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    background: var(--bg-surface-2);
+    border: 1px dashed var(--red-bright);
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-style: italic;
+    color: var(--text-main);
+    display: none;
+  }
+  .starter-box.show { display: block; }
+
+  .ms-list {
+    padding-left: 1.15rem;
+    margin: 0.4rem 0 0.8rem;
+  }
+  .ms-list li { margin-bottom: 0.35rem; font-size: 0.88rem; }
+  .misconception-box {
+    background: var(--red-soft);
+    color: var(--red-soft-text);
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    border-left: 3px solid var(--red-primary);
+  }
+
+  .card-footer {
+    padding: 0.65rem 0.85rem;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-surface-2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Glossary */
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1rem;
+  }
+  .term-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--red-primary);
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .term-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .term-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+  .term-title { font-size: 1rem; font-weight: 800; color: var(--red-primary); }
+  [data-theme="dark"] .term-title { color: #FCA5A5; }
+  .term-def { font-size: 0.88rem; color: var(--text-main); }
+  .term-card.test-hidden .term-def {
+    background: var(--bg-surface-2);
+    color: transparent;
+    border-radius: 6px;
+    user-select: none;
+    position: relative;
+  }
+  .term-card.test-hidden .term-def::after {
+    content: "Click to reveal definition";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.82rem;
+  }
+
+  /* DIN Pack List */
+  .pack-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-left: 5px solid var(--red-primary);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .pack-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+    background: var(--bg-surface);
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius);
+  }
+
+  /* Projector Overlay */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 9, 11, 0.94);
+    z-index: 500;
+    display: none;
+    flex-direction: column;
+    padding: 1.5rem;
+    overflow-y: auto;
+  }
+  .overlay.open { display: flex; }
+  .proj-topbar {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    color: #FFF;
+  }
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #18181B;
+    border: 2px solid var(--red-bright);
+    padding: 0.45rem 0.9rem;
+    border-radius: 12px;
+  }
+  .timer-display {
+    font-size: 1.8rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    min-width: 82px;
+    text-align: center;
+    color: #FFFFFF;
+  }
+  .timer-display.urgent { color: #F87171; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.5; } }
+  .proj-card {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    background: var(--bg-surface);
+    color: var(--text-main);
+    border-radius: 16px;
+    border-top: 8px solid var(--red-bright);
+    padding: 2rem 2.5rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  .proj-q { font-size: 1.55rem; line-height: 1.55; margin: 1.25rem 0; }
+  .proj-q .mini-table { font-size: 1.15rem; }
+  .proj-q .equation-box { font-size: 1.25rem; padding: 0.85rem 1.1rem; }
+  .proj-starter {
+    font-size: 1.25rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg-surface-2);
+    border: 2px dashed var(--red-bright);
+    border-radius: 10px;
+    font-style: italic;
+    margin-top: 1rem;
+  }
+  .proj-answer {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--border-color);
+    font-size: 1.2rem;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 400;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--bg-surface);
+    color: var(--text-main);
+    width: 100%;
+    max-width: 660px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 14px;
+    border-top: 6px solid var(--red-primary);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-lg);
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .form-row { margin-bottom: 0.85rem; }
+  .form-row label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+  .drop-zone {
+    border: 2px dashed var(--red-bright);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    background: var(--bg-surface-2);
+    cursor: pointer;
+    margin-bottom: 1rem;
+    transition: background 0.15s;
+  }
+  .drop-zone.dragover { background: var(--red-soft); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: #18181B;
+    color: #FFF;
+    border-left: 5px solid var(--red-bright);
+    padding: 0.75rem 1.15rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    z-index: 900;
+    opacity: 0;
+    transform: translateY(15px);
+    pointer-events: none;
+    transition: all 0.25s;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Print Area (Hidden on screen) */
+  #print-container { display: none; }
+  @media print {
+    header, main, .overlay, .modal-backdrop, .toast { display: none !important; }
+    body { background: #FFFFFF !important; color: #000000 !important; }
+    #print-container {
+      display: block !important;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000;
+      padding: 0;
+    }
+    .p-header {
+      border-bottom: 2px solid #000;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    .p-header h1 { font-size: 18pt; margin-bottom: 4px; }
+    .p-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5pt;
+      margin-top: 8px;
+    }
+    .p-qblock {
+      page-break-inside: avoid;
+      break-inside: avoid;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #ccc;
+    }
+    .p-qmeta { font-size: 9pt; font-weight: bold; color: #333; margin-bottom: 4px; }
+    .p-qtext { font-size: 11pt; margin-bottom: 8px; }
+    .p-eq { border: 1px solid #000; padding: 5px 8px; font-weight: bold; margin: 6px 0; font-size: 10pt; }
+    .p-lines { margin-top: 10px; }
+    .p-line { border-bottom: 1px dotted #555; height: 24px; }
+    .mini-table { border-collapse: collapse; margin: 6px 0; font-size: 9.5pt; }
+    .mini-table th, .mini-table td { border: 1px solid #000; padding: 4px 8px; }
+  }
+
+  @media (max-width: 640px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .form-2col { grid-template-columns: 1fr; }
+    .proj-card { padding: 1.25rem; }
+    .proj-q { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-crest">SR</div>
+      <div>
+        <h1>St Romero's Thinking &amp; Working Scientifically</h1>
+        <div class="brand-sub">
+          <span>KS3 Do It Now Starter Bank (2031 GCSE Prep)</span>
+          <span class="bank-pill" id="total-bank-badge">90 Questions</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Main views">
+      <button class="nav-btn active" data-view="generator">Question Generator</button>
+      <button class="nav-btn" data-view="glossary">Key Terms (32)</button>
+      <button class="nav-btn" data-view="pack">My DIN Pack <span class="pack-badge" id="pack-count">0</span></button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="hdr-action-btn primary" id="open-add-modal">+ Add Question</button>
+      <button class="hdr-action-btn" id="open-json-modal">Import / Export Packs</button>
+      <button class="hdr-action-btn" id="theme-toggle" title="Toggle Light/Dark Mode">Dark Mode</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- VIEW 1: QUESTION GENERATOR -->
+  <section id="view-generator" class="view-section active">
+    <div class="panel">
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label for="filter-strand">Strand / Sub-Strand</label>
+          <select id="filter-strand">
+            <option value="ALL">All Strands &amp; Categories</option>
+            <optgroup label="Strand 1: Scientific Attitudes, Language & Reasoning">
+              <option value="Strand 1">All of Strand 1</option>
+              <option value="Critical Thinking & Media Literacy">— Critical Thinking &amp; Media Literacy</option>
+              <option value="Reasoning & Modelling">— Reasoning &amp; Modelling</option>
+              <option value="Collaboration & Global Context">— Collaboration &amp; Global Context</option>
+              <option value="Sustainability, Risk & Societal Challenges">— Sustainability, Risk &amp; Societal Challenges</option>
+            </optgroup>
+            <optgroup label="Strand 2: Experimental Skills & Strategies">
+              <option value="Strand 2">All of Strand 2</option>
+              <option value="Environmental & Ethical Awareness">— Environmental &amp; Ethical Awareness</option>
+              <option value="Error & Uncertainty">— Error &amp; Uncertainty</option>
+            </optgroup>
+            <optgroup label="Strand 3: Mathematical Skills & Techniques">
+              <option value="Strand 3">All of Strand 3</option>
+              <option value="Maths for Meaning">— Maths for Meaning</option>
+              <option value="Equations in Context">— Equations in Context (Equations Given)</option>
+              <option value="Discipline-Specific Maths">— Discipline-Specific Maths</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-discipline">Discipline</label>
+          <select id="filter-discipline">
+            <option value="ALL">All Disciplines</option>
+            <option value="Biology">Biology</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Physics">Physics</option>
+            <option value="General">General / Cross-Curricular</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-year">KS3 Year / Difficulty</label>
+          <select id="filter-year">
+            <option value="ALL">All KS3 Years</option>
+            <option value="Year 7">Year 7 — Foundation</option>
+            <option value="Year 8">Year 8 — Developing</option>
+            <option value="Year 9">Year 9 — GCSE Ready</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-source">Question Pack Source</label>
+          <select id="filter-source">
+            <option value="ALL">All Questions</option>
+            <option value="BUILTIN">Built-in Bank (90)</option>
+            <option value="CUSTOM">Custom / Imported Packs</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="btn-group">
+          <button class="btn btn-red" id="btn-generate">Generate New Questions</button>
+          <span class="match-info" id="match-count">90 matching questions</span>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-sm" onclick="exportSet(currentDisplayed, 'worksheet', 'doc')">Worksheet (.doc)</button>
+          <button class="btn btn-sm" onclick="exportSet(currentDisplayed, 'worksheet', 'pdf')">Worksheet (PDF)</button>
+          <button class="btn btn-sm btn-dark" onclick="exportSet(currentDisplayed, 'markscheme', 'doc')">Mark Scheme (.doc)</button>
+          <button class="btn btn-sm btn-dark" onclick="exportSet(currentDisplayed, 'markscheme', 'pdf')">Mark Scheme (PDF)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cards-container"></div>
+  </section>
+
+  <!-- VIEW 2: KEY TERMS & DEFINITIONS -->
+  <section id="view-glossary" class="view-section">
+    <div class="panel">
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label for="glossary-search">Search Key Terms</label>
+          <input type="text" id="glossary-search" placeholder="Type a term or keyword (e.g., bias, uncertainty, sampling)...">
+        </div>
+        <div class="filter-group">
+          <label for="glossary-strand">Filter by Strand</label>
+          <select id="glossary-strand">
+            <option value="ALL">All Strands</option>
+            <option value="Strand 1">Strand 1: Attitudes, Language &amp; Reasoning</option>
+            <option value="Strand 2">Strand 2: Experimental Skills &amp; Strategies</option>
+            <option value="Strand 3">Strand 3: Mathematical Skills &amp; Techniques</option>
+          </select>
+        </div>
+      </div>
+      <div class="toolbar-row">
+        <span class="match-info" id="glossary-count">32 key terms</span>
+        <button class="btn btn-red" id="btn-test-mode">Quick Test Mode: OFF</button>
+      </div>
+    </div>
+    <div class="glossary-grid" id="glossary-container"></div>
+  </section>
+
+  <!-- VIEW 3: MY DIN PACK -->
+  <section id="view-pack" class="view-section">
+    <div class="panel">
+      <div class="toolbar-row" style="border-top:none; padding-top:0;">
+        <div>
+          <h2 style="font-size:1.15rem;">My DIN Pack (Export Queue)</h2>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Collect hand-picked questions across strands to build a custom Do It Now worksheet or revision sheet.</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-red btn-sm" onclick="exportPack('worksheet', 'doc')">Student Worksheet (.doc)</button>
+          <button class="btn btn-red btn-sm" onclick="exportPack('worksheet', 'pdf')">Student Worksheet (PDF)</button>
+          <button class="btn btn-dark btn-sm" onclick="exportPack('markscheme', 'doc')">Mark Scheme (.doc)</button>
+          <button class="btn btn-dark btn-sm" onclick="exportPack('markscheme', 'pdf')">Mark Scheme (PDF)</button>
+          <button class="btn btn-sm" id="btn-clear-pack">Clear Pack</button>
+        </div>
+      </div>
+    </div>
+    <div id="pack-container"></div>
+  </section>
+</main>
+
+<!-- CLASSROOM PROJECTOR OVERLAY -->
+<div class="overlay" id="projector-overlay" role="dialog" aria-modal="true">
+  <div class="proj-topbar">
+    <div style="display:flex; align-items:center; gap:0.75rem;">
+      <strong style="font-size:1.1rem; color:#FCA5A5;">ST ROMERO'S — DO IT NOW</strong>
+    </div>
+    <div class="timer-box">
+      <span class="timer-display" id="timer-display">05:00</span>
+      <button class="hdr-action-btn primary" id="timer-start">Start</button>
+      <button class="hdr-action-btn" id="timer-reset-5">5m</button>
+      <button class="hdr-action-btn" id="timer-reset-3">3m</button>
+    </div>
+    <div style="display:flex; gap:0.5rem;">
+      <button class="hdr-action-btn" id="proj-toggle-starter">Sentence Starter</button>
+      <button class="hdr-action-btn primary" id="proj-toggle-answer">Show Mark Scheme</button>
+      <button class="hdr-action-btn" id="proj-close">Close (Esc)</button>
+    </div>
+  </div>
+  <div class="proj-card" id="proj-card-content"></div>
+</div>
+
+<!-- ADD CUSTOM QUESTION MODAL -->
+<div class="modal-backdrop" id="add-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Add Custom TWS Question</h2>
+      <button class="btn btn-sm" onclick="closeModals()">Close</button>
+    </div>
+    <form id="add-q-form">
+      <div class="form-2col">
+        <div class="form-row">
+          <label for="new-strand">Strand</label>
+          <select id="new-strand" required>
+            <option value="Strand 1">Strand 1: Attitudes &amp; Reasoning</option>
+            <option value="Strand 2">Strand 2: Experimental Skills</option>
+            <option value="Strand 3">Strand 3: Mathematical Skills</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="new-substrand">Sub-Strand Category</label>
+          <select id="new-substrand" required>
+            <option value="Critical Thinking & Media Literacy">Critical Thinking &amp; Media Literacy</option>
+            <option value="Reasoning & Modelling">Reasoning &amp; Modelling</option>
+            <option value="Collaboration & Global Context">Collaboration &amp; Global Context</option>
+            <option value="Sustainability, Risk & Societal Challenges">Sustainability, Risk &amp; Societal Challenges</option>
+            <option value="Environmental & Ethical Awareness">Environmental &amp; Ethical Awareness</option>
+            <option value="Error & Uncertainty">Error &amp; Uncertainty</option>
+            <option value="Maths for Meaning">Maths for Meaning</option>
+            <option value="Equations in Context">Equations in Context</option>
+            <option value="Discipline-Specific Maths">Discipline-Specific Maths</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-2col">
+        <div class="form-row">
+          <label for="new-discipline">Discipline</label>
+          <select id="new-discipline" required>
+            <option value="Biology">Biology</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Physics">Physics</option>
+            <option value="General">General</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="new-year">KS3 Year</label>
+          <select id="new-year" required>
+            <option value="Year 7">Year 7</option>
+            <option value="Year 8">Year 8</option>
+            <option value="Year 9">Year 9</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="new-equation">Equation Given (Optional — for Strand 3)</label>
+        <input type="text" id="new-equation" placeholder="e.g., Speed = Distance ÷ Time">
+      </div>
+      <div class="form-row">
+        <label for="new-question">Question Text</label>
+        <textarea id="new-question" rows="3" required placeholder="Write the classroom Do It Now question..."></textarea>
+      </div>
+      <div class="form-row">
+        <label for="new-starter">KS3 Sentence Starter (Optional)</label>
+        <input type="text" id="new-starter" placeholder="e.g., The evidence does not support this claim because...">
+      </div>
+      <div class="form-row">
+        <label for="new-answer">Mark Scheme Points (one point per line)</label>
+        <textarea id="new-answer" rows="3" required placeholder="Point 1&#10;Point 2"></textarea>
+      </div>
+      <div class="form-row">
+        <label for="new-misconception">Teacher Note / Common Misconception</label>
+        <input type="text" id="new-misconception" placeholder="e.g., Students often confuse correlation with causation.">
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+        <button type="button" class="btn" onclick="closeModals()">Cancel</button>
+        <button type="submit" class="btn btn-red">Save Question</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- JSON IMPORT / EXPORT PACK MANAGER MODAL -->
+<div class="modal-backdrop" id="json-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>JSON Question Pack Manager</h2>
+      <button class="btn btn-sm" onclick="closeModals()">Close</button>
+    </div>
+
+    <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:1rem;">
+      Load extra expansion packs (<code>.json</code>) to grow your bank to hundreds of questions, or export packs to share across the Science department.
+    </p>
+
+    <div class="drop-zone" id="json-drop-zone">
+      <strong>Drag &amp; drop a .json Question Pack here</strong><br>
+      <span style="font-size:0.8rem; color:var(--text-muted);">or click to browse your computer</span>
+      <input type="file" id="json-file-input" accept=".json" style="display:none;">
+    </div>
+
+    <div class="form-row">
+      <label for="json-paste">Or paste raw JSON pack text:</label>
+      <textarea id="json-paste" rows="4" placeholder='{"packName": "Critical Thinking Pack", "questions": [...]}'></textarea>
+    </div>
+    <div style="display:flex; justify-content:flex-end; margin-bottom:1.25rem;">
+      <button class="btn btn-red btn-sm" id="btn-import-paste">Import Pasted JSON</button>
+    </div>
+
+    <div style="border-top:1px solid var(--border-color); padding-top:1rem; margin-bottom:1.25rem;">
+      <h3 style="font-size:0.95rem; margin-bottom:0.5rem;">Loaded Custom &amp; Imported Packs</h3>
+      <div id="loaded-packs-list" style="font-size:0.85rem; color:var(--text-muted);"></div>
+    </div>
+
+    <div style="border-top:1px solid var(--border-color); padding-top:1rem;">
+      <h3 style="font-size:0.95rem; margin-bottom:0.6rem;">Export JSON Files</h3>
+      <div class="btn-group">
+        <button class="btn btn-sm" id="btn-exp-full">Export Full Bank (.json)</button>
+        <button class="btn btn-sm" id="btn-exp-pack">Export My DIN Pack (.json)</button>
+        <button class="btn btn-sm" id="btn-exp-tpl">Download Blank Template (.json)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HIDDEN PRINT CONTAINER FOR PDF EXPORT -->
+<div id="print-container"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const BUILTIN_QUESTIONS = [{"id": "S1-01", "strand": "Strand 1", "subStrand": "Critical Thinking & Media Literacy", "discipline": "Biology", "year": "Year 7", "question": "A social media advert claims: <em>\"Our new GlowBerry Juice boosts your immune system by 200%! Tested on 5 happy customers.\"</em><br><br>Give <strong>two reasons</strong> why a scientist would not trust this claim.", "starter": "A scientist would not trust this claim because the sample size is... Also, the advert may be biased because...", "answer": ["Very small sample size (only 5 people), which is not representative.", "Bias / conflict of interest: the company selling the juice ran the test and only reported 'happy' customers.", "No control group (e.g., people drinking a placebo) to compare against.", "Vague/unmeasurable claim ('boosts immune system by 200%' has no clear scientific measurement)."], "misconception": "Students often say 'it might be lying' without identifying specific scientific flaws like small sample size, bias, or lack of a control group."}, {"id": "S1-02", "strand": "Strand 1", "subStrand": "Critical Thinking & Media Literacy", "discipline": "Chemistry", "year": "Year 7", "question": "A newspaper headline reads: <em>\"DANGER: Tap water contains dihydrogen monoxide—a chemical used in nuclear power stations!\"</em><br><br>Dihydrogen monoxide is simply the chemical name for pure water (H<sub>2</sub>O). Explain how this headline uses language to mislead the public.", "starter": "This headline is misleading because it uses a technical chemical name to make water sound..., and it links it to...", "answer": ["Uses an unfamiliar, technical-sounding name ('dihydrogen monoxide') to trigger fear of 'chemicals'.", "Associates water with something perceived as dangerous ('nuclear power stations') even though water itself is harmless and essential.", "Omits key context—water is used in almost everything, including our bodies."], "misconception": "Many KS3 students believe the word 'chemical' automatically means toxic or man-made."}, {"id": "S1-03", "strand": "Strand 1", "subStrand": "Critical Thinking & Media Literacy", "discipline": "Physics", "year": "Year 8", "question": "An online blog claims: <em>\"5G phone masts are proven to cause headaches because headaches increased in our town the same month a new mast was switched on.\"</em><br><br>Evaluate this claim. Why is the evidence not enough to prove 5G caused the headaches?", "starter": "This evidence does not prove 5G caused the headaches because two events happening at the same time only shows..., and other factors such as...", "answer": ["Two events happening at the same time is a correlation, not proof of causation.", "Other confounding variables could explain the headaches (e.g., seasonal flu, hay fever, heatwave, stress, or people expecting headaches after reading rumours—the nocebo effect).", "No controlled scientific measurement or data comparing towns with and without 5G masts."], "misconception": "Students frequently confuse 'happened after' with 'was caused by' (post hoc fallacy)."}, {"id": "S1-04", "strand": "Strand 1", "subStrand": "Critical Thinking & Media Literacy", "discipline": "Biology", "year": "Year 8", "question": "A cereal box states: <em>\"9 out of 10 nutritionists agree that breakfast is important for energy—choose ChocoCrunch!\"</em><br><br>Spot the logical trick in this advert and explain why it does not prove ChocoCrunch is healthy.", "starter": "The advert is misleading because the nutritionists only agreed that..., not that...", "answer": ["The nutritionists agreed that eating breakfast in general is important—they did not endorse ChocoCrunch specifically.", "No nutritional evidence (e.g., sugar, fibre, or vitamin content) is provided for ChocoCrunch.", "Classic 'bait-and-switch' marketing technique using an unrelated expert consensus."], "misconception": "Students often take expert endorsements at face value without reading the exact wording of what the experts actually agreed to."}, {"id": "S1-05", "strand": "Strand 1", "subStrand": "Critical Thinking & Media Literacy", "discipline": "General", "year": "Year 8", "question": "A tabloid article cites a study: <em>\"Eating dark chocolate cures memory loss!\"</em> When you check the original university study, it tested 18 mice given a concentrated cocoa extract for 2 weeks.<br><br>Identify <strong>two ways</strong> the newspaper has exaggerated the scientific evidence.", "starter": "The newspaper exaggerated the study because the original research was done on... rather than..., and it used...", "answer": ["Animal study (mice) was reported as if it directly applies to humans.", "Concentrated cocoa extract is very different from eating normal dark chocolate (which contains sugar and fat).", "Small sample size (18 mice) and short duration (2 weeks) cannot prove a 'cure'."], "misconception": "Students often assume results from mouse or cell-culture studies immediately apply to humans."}, {"id": "S1-06", "strand": "Strand 1", "subStrand": "Critical Thinking & Media Literacy", "discipline": "Chemistry", "year": "Year 9", "question": "A cosmetics brand advertises a '100% Chemical-Free, All-Natural Face Cream' and claims natural ingredients are always safer than synthetic (lab-made) ones.<br><br>Write a scientific <strong>counterclaim</strong> using evidence from chemistry.", "starter": "This claim is scientifically inaccurate because all matter is made of..., and natural substances are not always safe; for example...", "answer": ["Nothing physical is 'chemical-free'—everything, including water and plant oils, is made of chemical substances.", "Whether a substance is safe depends on its chemical structure and dose, not whether it is natural or synthetic.", "Counter-example: many natural substances are highly toxic (e.g., snake venom, arsenic, deadly nightshade), while synthetic molecules (like lab-made paracetamol or vitamin C) are chemically identical and rigorously tested."], "misconception": "Appeal to nature fallacy—students commonly equate 'natural' with 'harmless' and 'synthetic' with 'dangerous'."}, {"id": "S1-07", "strand": "Strand 1", "subStrand": "Critical Thinking & Media Literacy", "discipline": "Physics", "year": "Year 9", "question": "A viral video shows a person sticking a spoon to their arm and claiming: <em>\"This proves vaccines make your body magnetic!\"</em><br><br>How could you design a quick, fair test to evaluate this claim and test an alternative explanation?", "starter": "An alternative explanation is that the spoon sticks because of... To test this fairly, we could...", "answer": ["Alternative explanation: skin moisture, sweat, or oils create surface tension/friction that holds smooth objects.", "Test 1: Dust the arm with talcum powder to remove moisture/oil—if the spoon falls off, it wasn't magnetism.", "Test 2: Try a non-magnetic object (like a plastic spoon or brass coin) or test with a sensitive compass/magnetometer near the arm."], "misconception": "Students sometimes forget to test an alternative hypothesis (like skin friction) or use a non-magnetic control object."}, {"id": "S1-08", "strand": "Strand 1", "subStrand": "Critical Thinking & Media Literacy", "discipline": "Biology", "year": "Year 9", "question": "An energy drink company funds a study of 40 athletes and publishes the headline: <em>\"TurboFizz improves sprint times!\"</em> However, three other independent universities found no difference between TurboFizz and water.<br><br>Explain why a scientist should place more trust in the independent studies.", "starter": "Scientists should trust the independent studies more because the company-funded study may suffer from..., whereas the independent studies show...", "answer": ["Funding bias / conflict of interest: the company has a financial motive to publish positive results (and might hide negative trials).", "Reproducibility and consensus: three separate independent teams reached the same conclusion, increasing confidence in the evidence.", "Independent studies are less likely to cherry-pick data."], "misconception": "Students sometimes think a single published study is automatically equal in weight to multiple independent replications."}, {"id": "S1-09", "strand": "Strand 1", "subStrand": "Critical Thinking & Media Literacy", "discipline": "General", "year": "Year 9", "question": "A news website shows a bar chart of 'Global Temperatures' where the y-axis starts at 14.0°C and ends at 14.8°C, making a 0.4°C rise look massive. Another blog plots the exact same data from 0°C to 100°C, making the line look completely flat.<br><br>Explain how both graphs can use the same data to push opposite opinions.", "starter": "Both graphs manipulate the y-axis scale: the first graph... while the second graph...", "answer": ["Truncating the y-axis (14.0–14.8°C) exaggerates visual differences, though it can be useful if clearly labelled to show small but meaningful climate shifts.", "Over-expanding the y-axis (0–100°C) hides genuinely important changes—a 0.4°C to 1.5°C global average rise has major climate impacts even if it looks tiny next to 100°C.", "Critical readers must always inspect axis scales and units, not just the visual slope."], "misconception": "Students often assume a truncated y-axis is always 'wrong', missing that an overly wide scale can equally hide real, critical trends."}, {"id": "S1-10", "strand": "Strand 1", "subStrand": "Critical Thinking & Media Literacy", "discipline": "Chemistry", "year": "Year 8", "question": "A TV advert claims: <em>\"Brand X washing powder removes 99% of stains—nothing cleans better!\"</em> In tiny text at the bottom it says: <em>\"Tested on mud stains at 60°C against plain water.\"</em><br><br>Why is the phrase 'nothing cleans better' unsupported by this test?", "starter": "The claim is unsupported because Brand X was only compared against..., rather than against...", "answer": ["It was only tested against plain water, not against competing washing powders.", "It was only tested on one type of stain (mud) at a high temperature (60°C), not everyday stains like grease or grass at 30°C.", "The small print contradicts the broad headline claim."], "misconception": "Students often miss the importance of choosing an appropriate comparison group (control) in product testing."}, {"id": "S1-11", "strand": "Strand 1", "subStrand": "Reasoning & Modelling", "discipline": "Chemistry", "year": "Year 7", "question": "In lessons, we draw solid, liquid, and gas particles as hard, coloured 2D circles. Give <strong>one strength</strong> and <strong>one limitation</strong> of this particle model.", "starter": "A strength of the particle model is that it helps us visualise..., however a limitation is that real particles...", "answer": ["Strength: Clearly shows arrangement, spacing, and how states of matter change (e.g., melting/evaporating).", "Limitation (any one): Real particles are 3D, not 2D; they are not solid hard spheres; they don't have colours; the model does not show forces of attraction between particles or their actual motion."], "misconception": "Students often think atoms are literally tiny solid coloured balls."}, {"id": "S1-12", "strand": "Strand 1", "subStrand": "Reasoning & Modelling", "discipline": "Biology", "year": "Year 7", "question": "Data from a seaside town shows that in months when ice cream sales are high, the number of sunburn cases is also high. A student concludes: <em>\"Eating ice cream causes sunburn.\"</em><br><br>Explain why this reasoning is flawed and suggest a better explanation.", "starter": "This reasoning is flawed because ice cream sales and sunburn only show a... A better explanation is a third factor:...", "answer": ["Correlation does not imply causation—two variables rising together does not mean one causes the other.", "A third (confounding) variable—hot, sunny weather—causes both more people to buy ice cream AND more people to get sunburned."], "misconception": "Students often struggle to articulate the role of a 'third variable' linking two correlated observations."}, {"id": "S1-13", "strand": "Strand 1", "subStrand": "Reasoning & Modelling", "discipline": "Physics", "year": "Year 8", "question": "A student builds a water-pipe model to represent an electrical circuit: the water pump is the battery, pipes are wires, and a waterwheel is a bulb.<br><br>Evaluate this model: what does it explain well, and where does it break down?", "starter": "The water model explains... well, but it breaks down because in a real electrical circuit...", "answer": ["Explains well: Charge (water) flows continuously around a closed loop; the battery (pump) provides the push (potential difference); current is not 'used up'.", "Breaks down: If you cut a water pipe, water leaks out onto the floor—if you cut a wire, electricity stops immediately and does not spill out."], "misconception": "Students often think electricity leaks out of open switches or broken wires."}, {"id": "S1-14", "strand": "Strand 1", "subStrand": "Reasoning & Modelling", "discipline": "Biology", "year": "Year 8", "question": "A gardener notices that all the tomato plants in the shady corner of her garden have yellow leaves and stunted growth, while the same variety in the sunny area is tall and green. She waters both equally.<br><br>Based on this incomplete evidence, what is the <strong>best available explanation</strong>, and what else should she check to be sure?", "starter": "The best available explanation is that the shady plants lack..., however she should also check...", "answer": ["Best available explanation: Lack of light reduces photosynthesis, limiting glucose production for growth and chlorophyll maintenance.", "What else to check: Soil mineral/nitrate levels (magnesium deficiency also causes yellowing), soil pH, or pests/disease in that specific corner."], "misconception": "Students often treat the first plausible hypothesis as 100% proven without considering alternative explanations (abductive reasoning)."}, {"id": "S1-15", "strand": "Strand 1", "subStrand": "Reasoning & Modelling", "discipline": "Chemistry", "year": "Year 8", "question": "A student tests four metals (magnesium, zinc, iron, copper) in dilute acid. Magnesium, zinc, and iron all produce bubbles of hydrogen gas, but copper does not. The student predicts: <em>\"All metals react with acid to make hydrogen.\"</em><br><br>Use the evidence to critique this conclusion.", "starter": "The student's generalisation is incorrect because the evidence shows that..., so a more accurate conclusion is...", "answer": ["A single counter-example (copper not reacting) disproves the universal claim 'ALL metals react with acid'.", "Revised conclusion: Most metals tested react with acid to produce hydrogen, but less reactive metals (like copper) do not."], "misconception": "Students often ignore one exception when forming a general rule (over-generalising in inductive reasoning)."}, {"id": "S1-16", "strand": "Strand 1", "subStrand": "Reasoning & Modelling", "discipline": "Physics", "year": "Year 9", "question": "We know two scientific rules: (1) All objects denser than water sink in water. (2) A solid block of iron has a density of 7.9 g/cm<sup>3</sup>, while water is 1.0 g/cm<sup>3</sup>.<br><br>Deduce what happens to the iron block. Then explain why a <strong>steel ship</strong> (made mostly of iron) can still float without breaking rule (1).", "starter": "The solid iron block will... However, a steel ship floats because its overall average density...", "answer": ["Deduction: The solid iron block sinks because 7.9 g/cm³ > 1.0 g/cm³.", "Ship explanation: A ship is hollow and filled with air, so the <strong>average density</strong> of the whole ship (steel + air) is less than 1.0 g/cm³."], "misconception": "Students often think the steel itself becomes less dense when shaped into a boat, rather than the overall average density decreasing."}, {"id": "S1-17", "strand": "Strand 1", "subStrand": "Reasoning & Modelling", "discipline": "General", "year": "Year 9", "question": "Climate scientists use complex <strong>mathematical computer models</strong> to predict global temperatures in 2050. A commentator says: <em>\"Weather forecasts are sometimes wrong next week, so climate models for 2050 must be useless!\"</em><br><br>Explain why this comparison is flawed.", "starter": "This comparison is flawed because weather forecasts predict..., whereas climate models predict...", "answer": ["Weather is short-term and chaotic (hard to predict exact rain on a specific Tuesday), whereas climate is the long-term average pattern over decades.", "Analogy: You can't predict the exact roll of one die, but you can accurately predict the average of 1,000 rolls.", "Climate models are tested by 'hindcasting'—checking if they accurately reproduce past climate changes."], "misconception": "Students frequently conflate short-term weather with long-term climate trends."}, {"id": "S1-18", "strand": "Strand 1", "subStrand": "Reasoning & Modelling", "discipline": "Biology", "year": "Year 9", "question": "Scientists studying a remote forest find tree frogs dying rapidly. They have two hypotheses: (A) A fungal infection, or (B) Acid rain from a distant factory. Swabs show fungus on 90% of dead frogs, and stream pH is normal (pH 7.0).<br><br>Which hypothesis is best supported, and why can we not yet say the fungus definitely killed the other 10%?", "starter": "Hypothesis... is best supported because... However, for the remaining 10%...", "answer": ["Hypothesis A (fungal infection) is best supported because the fungus is present in 90% of dead frogs, while normal pH (7.0) rules out acid rain.", "For the other 10%: they may have died from other natural causes, or the swab test may have missed the fungus (false negative)."], "misconception": "Students often expect real-world biological evidence to be 100% black-and-white rather than probabilistic."}, {"id": "S1-19", "strand": "Strand 1", "subStrand": "Collaboration & Global Context", "discipline": "Physics", "year": "Year 7", "question": "For over 1,400 years, people believed the Earth was at the centre of the universe. In the 1600s, Galileo used an improved telescope to observe moons orbiting Jupiter.<br><br>Explain how new technology and observation led scientists to change their consensus.", "starter": "Galileo's observation challenged the old idea because it showed that not everything..., proving that scientific ideas change when...", "answer": ["Seeing moons orbit Jupiter proved that not all celestial objects orbit the Earth.", "New technology (the telescope) provided new empirical evidence that contradicted the old model.", "Scientific consensus is provisional—it updates when stronger, reproducible evidence emerges."], "misconception": "Students often think scientific theories are fixed facts that never change, or conversely that changing a theory means science is unreliable."}, {"id": "S1-20", "strand": "Strand 1", "subStrand": "Collaboration & Global Context", "discipline": "Chemistry", "year": "Year 8", "question": "In 1915, African-American chemist <strong>Alice Ball</strong> developed the first effective injectable treatment for leprosy using chaulmoogra tree oil—a remedy used in traditional Asian medicine for centuries. After her early death, a colleague published her method without crediting her until records were later corrected.<br><br>What does this story show about (a) how different cultures contribute to science, and (b) why ethical collaboration matters?", "starter": "Alice Ball's work shows that scientific knowledge draws on... It also highlights that ethical collaboration requires...", "answer": ["(a) Scientific breakthroughs often build on knowledge developed across different cultures over centuries (traditional plant medicine refined by modern chemistry).", "(b) Fair credit, transparency, and honesty are essential in scientific collaboration so contributors' work is accurately recorded and trusted."], "misconception": "Students often view science as the work of lone European men rather than a cumulative, multicultural human effort."}, {"id": "S1-21", "strand": "Strand 1", "subStrand": "Collaboration & Global Context", "discipline": "Chemistry", "year": "Year 8", "question": "British chemist <strong>Dorothy Hodgkin</strong> used X-ray crystallography to map the 3D structures of penicillin, vitamin B12, and insulin, collaborating with teams worldwide.<br><br>Why is it important that scientists share their raw data and methods with other labs around the world before a discovery is accepted?", "starter": "Sharing methods and data is essential so that other scientists can..., which helps to...", "answer": ["Allows independent teams to repeat and verify the results (reproducibility).", "Helps spot errors, bias, or alternative interpretations through critical scrutiny.", "Enables global collaboration to build faster on discoveries (e.g., mass-producing life-saving medicines like penicillin and insulin)."], "misconception": "Students sometimes think 'peer scrutiny' is just checking spelling rather than rigorously checking methods, data, and conclusions."}, {"id": "S1-22", "strand": "Strand 1", "subStrand": "Collaboration & Global Context", "discipline": "Biology", "year": "Year 9", "question": "Marine biologist <strong>Sylvia Earle</strong> leads global ocean-exploration teams combining biologists, engineers, and satellite data analysts to map coral reef health.<br><br>Explain why complex problems like ocean warming require collaboration across multiple disciplines and countries rather than one scientist working alone.", "starter": "Complex problems like ocean warming require global collaboration because..., and combining different disciplines allows...", "answer": ["Oceans cross national borders—data must be collected consistently across the entire globe to see the full pattern.", "No single expert has every skill: engineers build submersibles/sensors, biologists identify species, chemists measure ocean pH, and data scientists model trends.", "Combining independent datasets from many countries builds stronger scientific consensus."], "misconception": "Students often picture science as isolated lab work in one subject rather than interdisciplinary teamwork."}, {"id": "S1-23", "strand": "Strand 1", "subStrand": "Collaboration & Global Context", "discipline": "Biology", "year": "Year 9", "question": "Charles Darwin waited 20 years to publish his theory of evolution by natural selection, gathering evidence from fossils, selective breeding, and letters from naturalists worldwide. When Alfred Russel Wallace independently reached the same idea in Indonesia, they presented their papers together.<br><br>Why does two scientists independently reaching the same conclusion strengthen scientific confidence?", "starter": "Two scientists independently reaching the same conclusion strengthens confidence because it shows...", "answer": ["Independent convergence shows the explanation is driven by real evidence in nature, not one person's bias or imagination.", "Evidence from different locations and datasets (South America, Galapagos, Indonesia) was consistent with the same theory."], "misconception": "Students often think scientific theories are invented overnight in a 'Eureka!' moment rather than built from years of corroborating evidence."}, {"id": "S1-24", "strand": "Strand 1", "subStrand": "Collaboration & Global Context", "discipline": "Physics", "year": "Year 8", "question": "Over 1,000 years ago, Arab scholar <strong>Ibn al-Haytham</strong> challenged the ancient Greek idea that eyes shoot out rays to see. He used dark-room pinhole experiments to prove light travels from objects into the eye.<br><br>How did Ibn al-Haytham's approach help establish the modern scientific method?", "starter": "Ibn al-Haytham's approach was groundbreaking because instead of just relying on authority, he...", "answer": ["He tested hypotheses using controlled experiments and direct observation rather than simply accepting ancient authorities.", "He recorded his apparatus and method clearly so others could repeat his tests.", "Demonstrates that modern experimental science has roots across multiple cultures and eras."], "misconception": "Students often assume the scientific method only began in Europe during the 1600s."}, {"id": "S1-25", "strand": "Strand 1", "subStrand": "Sustainability, Risk & Societal Challenges", "discipline": "General", "year": "Year 7", "question": "Many people feel much more nervous flying in an aeroplane than riding in a car, even though statistics show car journeys have a much higher risk of injury per kilometre.<br><br>Explain the difference between <strong>perceived risk</strong> and <strong>calculated risk</strong> using this example.", "starter": "Calculated risk is based on..., whereas perceived risk is based on... In this example...", "answer": ["Calculated risk uses real statistical data (probability of an event × severity of consequences)—showing cars are statistically riskier per km.", "Perceived risk is how dangerous something *feels* emotionally (e.g., lack of control in a plane, dramatic news coverage of rare plane crashes)."], "misconception": "Students often assume that if something gets more news headlines, its statistical risk must be higher."}, {"id": "S1-26", "strand": "Strand 1", "subStrand": "Sustainability, Risk & Societal Challenges", "discipline": "Chemistry", "year": "Year 8", "question": "A town council wants to ban single-use plastic bags and replace them with thick cotton tote bags. A life-cycle study shows making one cotton bag uses far more water and carbon emissions than one plastic bag—you must reuse a cotton bag over 100 times for it to be greener.<br><br>What should the council consider before making a decision?", "starter": "Before deciding, the council should evaluate both... and... because a cotton bag is only more sustainable if...", "answer": ["Evaluate the full life cycle (raw materials, water/energy to manufacture, transport, reuse frequency, and disposal).", "Social/behavioural factor: Will residents actually reuse cotton bags 100+ times, or keep buying new ones?", "Environmental trade-off: Plastic persists as marine litter for centuries, while cotton uses high water/land during farming."], "misconception": "Students often think 'plastic = always bad, natural fabric = always good' without considering life-cycle energy and water costs."}, {"id": "S1-27", "strand": "Strand 1", "subStrand": "Sustainability, Risk & Societal Challenges", "discipline": "Physics", "year": "Year 8", "question": "A local village is debating whether to build a wind farm on nearby hills. Give <strong>one environmental benefit</strong>, <strong>one economic factor</strong>, and <strong>one social concern</strong> residents might weigh up.", "starter": "An environmental benefit is..., an economic factor is..., and a social concern some residents might raise is...", "answer": ["Environmental benefit: Generates renewable electricity with no carbon dioxide emissions during operation.", "Economic factor: High upfront construction cost vs. long-term cheaper electricity and local maintenance jobs.", "Social concern: Visual impact on the landscape, noise for nearby homes, or intermittent power when wind is low."], "misconception": "Students often look only at scientific/environmental pros and ignore economic or social dimensions of real-world decisions."}, {"id": "S1-28", "strand": "Strand 1", "subStrand": "Sustainability, Risk & Societal Challenges", "discipline": "Chemistry", "year": "Year 9", "question": "Electric cars produce zero exhaust fumes, helping reduce city air pollution. However, their batteries require mining finite metals like lithium and cobalt.<br><br>Discuss why switching to electric cars is a <strong>resource security</strong> and sustainability challenge as well as a climate solution.", "starter": "While electric cars help tackle climate change by..., they create a resource security challenge because...", "answer": ["Climate benefit: Zero tailpipe CO₂/NOₓ emissions, especially when charged with renewable electricity.", "Resource security: Lithium and cobalt are finite resources concentrated in a few countries; mining can damage local ecosystems and water supplies.", "Sustainability solution: Investing in battery recycling, longer-lasting batteries, and public transport."], "misconception": "Students sometimes think 'zero tailpipe emissions' means zero environmental impact across the whole vehicle life cycle."}, {"id": "S1-29", "strand": "Strand 1", "subStrand": "Sustainability, Risk & Societal Challenges", "discipline": "Biology", "year": "Year 9", "question": "A new vaccine has a 1 in 100,000 risk of causing a mild allergic reaction, while catching the disease it prevents carries a 1 in 200 risk of hospitalisation.<br><br>Use the concept of <strong>risk vs. benefit</strong> to explain why health agencies recommend the vaccine.", "starter": "Health agencies recommend the vaccine because the probability of harm from the disease (...) is far higher than...", "answer": ["The risk of serious harm from the disease (1 in 200 = 0.5%) is 500 times greater than the risk of a mild reaction from the vaccine (1 in 100,000 = 0.001%).", "Consequence severity: Hospitalisation is much more severe than a mild allergic reaction.", "No medical intervention is 100% risk-free; decisions weigh calculated risk against calculated benefit."], "misconception": "Students sometimes think any non-zero risk makes a medicine or technology unsafe."}, {"id": "S1-30", "strand": "Strand 1", "subStrand": "Sustainability, Risk & Societal Challenges", "discipline": "Biology", "year": "Year 9", "question": "Farmers can use chemical fertilisers to double crop yields and keep food prices low, but excess fertiliser can wash into rivers and kill aquatic life (eutrophication).<br><br>How can scientific understanding help balance <strong>food security</strong> with <strong>environmental sustainability</strong>?", "starter": "To balance food security and sustainability, scientists and farmers could use evidence to...", "answer": ["Test soil nutrient levels first so fertiliser is only applied where and when needed (precision farming).", "Avoid spraying before heavy rain to minimise runoff into rivers; plant buffer strips of vegetation along riverbanks.", "Use crop rotation (e.g., legumes that fix nitrogen naturally) or organic compost alongside reduced chemical fertilisers."], "misconception": "Students often propose extreme all-or-nothing solutions ('ban all fertiliser') without considering global food supply impacts."}, {"id": "S2-01", "strand": "Strand 2", "subStrand": "Environmental & Ethical Awareness", "discipline": "Chemistry", "year": "Year 7", "question": "In a neutralisation practical, one group uses 100 cm<sup>3</sup> of acid in a large beaker, while another group uses 5 cm<sup>3</sup> of acid in a tiny spotting tile (microscale chemistry).<br><br>Give <strong>two environmental or safety benefits</strong> of using the microscale method.", "starter": "Using the microscale method is better for the environment and safety because it uses..., which reduces...", "answer": ["Uses far fewer chemical resources (more sustainable and cheaper).", "Produces much less hazardous chemical waste to dispose of.", "Safer in the lab: smaller spill risk and fewer fumes."], "misconception": "Students often think bigger quantities make an experiment 'more accurate' or 'better'."}, {"id": "S2-02", "strand": "Strand 2", "subStrand": "Environmental & Ethical Awareness", "discipline": "Biology", "year": "Year 7", "question": "A Year 7 class is investigating whether woodlice prefer damp or dry conditions using a choice chamber.<br><br>State <strong>two ethical precautions</strong> students must follow when using living organisms in a school experiment.", "starter": "To treat the woodlice ethically, students must ensure that... and after the experiment they should...", "answer": ["Handle woodlice gently (e.g., with a soft paintbrush, not fingers/tweezers) so they are not harmed or stressed.", "Keep the experiment brief and avoid extreme/harmful conditions (e.g., no toxic chemicals or extreme heat).", "Return the woodlice safely to their natural habitat immediately after the lesson."], "misconception": "Students sometimes forget that ethical care applies to small invertebrates, not just mammals."}, {"id": "S2-03", "strand": "Strand 2", "subStrand": "Environmental & Ethical Awareness", "discipline": "Chemistry", "year": "Year 7", "question": "At the end of a practical using copper sulfate solution (which is toxic to aquatic life), a student starts pouring the leftover blue liquid down the sink.<br><br>Why should the teacher stop them, and what is the sustainable alternative?", "starter": "The student should not pour copper sulfate down the sink because... Instead, they should...", "answer": ["Copper sulfate is toxic to fish, algae, and aquatic ecosystems if it enters waterways.", "Alternative: Pour into a labelled chemical waste bottle for safe disposal/recycling, or evaporate and reuse the copper sulfate crystals in future classes."], "misconception": "Students often assume running the tap dilutes lab chemicals enough to make them harmless."}, {"id": "S2-04", "strand": "Strand 2", "subStrand": "Environmental & Ethical Awareness", "discipline": "Physics", "year": "Year 7", "question": "Your class is building simple circuits. The lab has disposable zinc-carbon batteries and rechargeable power packs.<br><br>Explain why using mains-powered rechargeable packs is more environmentally sustainable than single-use batteries.", "starter": "Rechargeable power packs are more sustainable because single-use batteries...", "answer": ["Single-use batteries create electronic/chemical waste containing heavy metals that can pollute landfill.", "Mining raw materials to manufacture thousands of disposable batteries uses far more energy and finite resources.", "Power packs can be reused for years across hundreds of lessons."], "misconception": "Students often forget the manufacturing and disposal footprint of everyday lab consumables."}, {"id": "S2-05", "strand": "Strand 2", "subStrand": "Environmental & Ethical Awareness", "discipline": "Biology", "year": "Year 8", "question": "A student wants to investigate how drinking a sugary energy drink affects heart rate in their classmates.<br><br>Identify <strong>two ethical issues</strong> with this investigation and how they should be managed.", "starter": "Two ethical issues are... and... To manage these safely, the student should...", "answer": ["Informed consent: Participants must volunteer freely and know what they are drinking (with parental/school consent).", "Health & safety: Check for allergies, medical conditions (e.g., diabetes, heart conditions), or caffeine sensitivity—in school, exercise is a safer ethical alternative to energy drinks.", "Confidentiality: Keep individual students' heart-rate data anonymous."], "misconception": "Students rarely think of informed consent and data anonymity when designing investigations involving classmates."}, {"id": "S2-06", "strand": "Strand 2", "subStrand": "Environmental & Ethical Awareness", "discipline": "Chemistry", "year": "Year 8", "question": "A class is testing how temperature affects reaction rate by heating water in 15 separate Bunsen burners left running for 40 minutes, even while students write up their notes.<br><br>Suggest <strong>two ways</strong> to make this practical more energy-efficient and sustainable.", "starter": "To reduce energy waste, the class could... and...", "answer": ["Turn off Bunsen burners (or use a shared thermostatic water bath / kettle) whenever not actively heating.", "Use smaller volumes of water (e.g., 25 cm³ instead of 200 cm³) so less energy is needed to heat them.", "Insulate the water bath with a lid to reduce heat loss."], "misconception": "Students often leave Bunsen burners on the safety flame for entire lessons without considering natural gas consumption."}, {"id": "S2-07", "strand": "Strand 2", "subStrand": "Environmental & Ethical Awareness", "discipline": "Biology", "year": "Year 8", "question": "During a field study of a wildflower meadow, students want to count daisy and clover populations. One student suggests picking every flower in their quadrat to count them back in the classroom.<br><br>Explain why this method is environmentally harmful and suggest a better sampling method.", "starter": "Picking the flowers is harmful because... A better, non-destructive method is to...", "answer": ["Destructive sampling damages the habitat, removes food for pollinators (bees/butterflies), and prevents plants from reproducing.", "Better method: Count flowers in place (in situ) or take a quick photo of the quadrat to count later without disturbing the ecosystem."], "misconception": "Students often forget that ecological sampling should minimise disturbance to the habitat being studied."}, {"id": "S2-08", "strand": "Strand 2", "subStrand": "Environmental & Ethical Awareness", "discipline": "Chemistry", "year": "Year 8", "question": "To test the pH of five household liquids, a teacher can either give each pair 5 disposable plastic pipettes or 1 reusable glass stirring rod rinsed in distilled water between tests.<br><br>Compare the sustainability and validity of both approaches.", "starter": "Reusable glass rods are more sustainable because..., however to keep the test valid students must...", "answer": ["Sustainability: Glass rods can be washed and reused for years, avoiding single-use plastic waste.", "Validity risk: If students forget to rinse and dry the glass rod thoroughly between liquids, cross-contamination will invalidate the pH results."], "misconception": "Students often focus only on waste reduction without considering how reuse affects experimental validity (contamination)."}, {"id": "S2-09", "strand": "Strand 2", "subStrand": "Environmental & Ethical Awareness", "discipline": "Biology", "year": "Year 9", "question": "In medicine, scientists follow the <strong>3Rs</strong> when considering animal testing: <em>Replace, Reduce, Refine</em>. Explain what each 'R' means in practice.", "starter": "Replace means..., Reduce means..., and Refine means...", "answer": ["Replace: Use alternatives instead of animals wherever possible (e.g., computer models, lab-grown human cell cultures).", "Reduce: Design experiments carefully to use the minimum number of animals needed for reliable results.", "Refine: Improve housing, care, and procedures to minimise pain, suffering, or distress."], "misconception": "Students often think animal testing is completely unregulated or has no ethical framework."}, {"id": "S2-10", "strand": "Strand 2", "subStrand": "Environmental & Ethical Awareness", "discipline": "Chemistry", "year": "Year 9", "question": "In industry, chemists aim for high 'atom economy'—meaning as much of the starting reactants as possible ends up in the useful product rather than waste.<br><br>Give <strong>two reasons</strong> (one environmental, one economic) why minimising chemical waste matters.", "starter": "Minimising waste is environmentally important because..., and economically important because...", "answer": ["Environmental: Conserves finite raw materials, reduces toxic waste disposal/pollution, and saves energy.", "Economic: Companies don't waste money buying raw materials that end up thrown away, and they avoid high waste-treatment fees."], "misconception": "Students often separate 'green chemistry' from business economics, not realising waste reduction usually saves money too."}, {"id": "S2-11", "strand": "Strand 2", "subStrand": "Environmental & Ethical Awareness", "discipline": "Physics", "year": "Year 9", "question": "A school science department is upgrading its insulation practical. They previously used single-use expanded polystyrene cups, which crumble and go to landfill after one term.<br><br>Evaluate switching to reusable glass beakers wrapped in removable felt or bubble wrap.", "starter": "Switching to wrapped glass beakers is more sustainable because..., though a practical trade-off is...", "answer": ["Sustainability: Eliminates non-biodegradable polystyrene waste; glass beakers and fabric wraps can be reused for many years.", "Practical consideration: Glass has a higher thermal conductivity than polystyrene, so the baseline heat loss is slightly higher, though fair comparison between insulators is still completely valid."], "misconception": "Students sometimes think changing apparatus material automatically ruins a fair test—as long as all tests use the same beaker, comparisons remain valid."}, {"id": "S2-12", "strand": "Strand 2", "subStrand": "Environmental & Ethical Awareness", "discipline": "Biology", "year": "Year 9", "question": "A genetics company collects DNA swabs from 500 volunteers to study a rare disease, then sells the genetic database to an insurance company without telling the volunteers.<br><br>Identify the ethical breach and explain why it could harm future scientific research.", "starter": "The ethical breach is... This could harm future science because...", "answer": ["Breach of informed consent and data privacy: volunteers agreed to medical research, not commercial sale to insurers (who could charge higher premiums).", "Harm to future research: Breaks public trust, making people unwilling to volunteer for vital medical studies in the future."], "misconception": "Students often think ethics in science only applies to lab safety, forgetting data privacy and informed consent."}, {"id": "S2-13", "strand": "Strand 2", "subStrand": "Environmental & Ethical Awareness", "discipline": "Chemistry", "year": "Year 9", "question": "During a displacement reaction practical, a student reacts silver nitrate (expensive, finite precious metal) with copper wire. Their method uses 50 cm<sup>3</sup> of concentrated silver nitrate.<br><br>How could they redesign the method to be more sustainable without losing scientific quality?", "starter": "To make the method more sustainable, they could... and afterwards they could...", "answer": ["Scale down to 2–5 cm³ of a more dilute solution in a test tube or spotting tile—the colour change and silver crystals are just as visible.", "Collect and recover the silver metal produced at the end rather than throwing it away."], "misconception": "Students rarely consider the rarity or cost of reagents when planning methods."}, {"id": "S2-14", "strand": "Strand 2", "subStrand": "Environmental & Ethical Awareness", "discipline": "General", "year": "Year 7", "question": "A student notices a paper towel dispenser in the lab is nearly empty because classmates grab 5 sheets to dry one beaker. Suggest <strong>two practical habits</strong> that reduce waste in school science labs.", "starter": "Two practical habits to reduce lab waste are... and...", "answer": ["Place clean glassware on a drying rack to air-dry instead of using disposable paper towels.", "Only measure out the exact volume of chemicals needed; switch off electrical power packs, microscopes, and taps immediately after use."], "misconception": "Students often think sustainability only happens at factory scale, overlooking daily lab habits."}, {"id": "S2-15", "strand": "Strand 2", "subStrand": "Environmental & Ethical Awareness", "discipline": "Biology", "year": "Year 8", "question": "A school wants to dissect sheep hearts bought from a local butcher (a by-product of the meat industry). Some students feel uncomfortable taking part.<br><br>How should a science department handle this ethically?", "starter": "To handle this ethically, the department should... and provide...", "answer": ["Allow students to opt out respectfully without penalty (respecting personal, religious, or ethical beliefs).", "Provide high-quality alternatives such as 3D anatomical models or interactive virtual dissections.", "Ensure animal tissue is sourced responsibly (food-industry by-product, not killed specifically for school use) and treated with respect."], "misconception": "Students often see ethical choices as binary ('do it' vs 'ban it') rather than offering respectful alternatives."}, {"id": "S2-16", "strand": "Strand 2", "subStrand": "Error & Uncertainty", "discipline": "Physics", "year": "Year 7", "question": "A student measures the mass of five different rocks on a digital balance. Before starting, they forget to press 'Tare / Zero', so the empty balance reads <strong>+2.5 g</strong>.<br><br>Is this a <strong>random error</strong> or a <strong>systematic error</strong>? Explain how it affects the results.", "starter": "This is a... error because every single measurement will be...", "answer": ["Systematic error (specifically a zero error).", "Every single mass reading will be shifted consistently too high by exactly 2.5 g.", "Repeating the readings will NOT fix it—you must zero the balance (or subtract 2.5 g from each reading)."], "misconception": "Students frequently think repeating an experiment and taking a mean fixes systematic errors—it only reduces random errors."}, {"id": "S2-17", "strand": "Strand 2", "subStrand": "Error & Uncertainty", "discipline": "Physics", "year": "Year 7", "question": "Three students time how long a paper helicopter takes to fall 2 metres using hand-held stopwatches. Their times are: <strong>2.41 s, 2.78 s, and 2.55 s</strong>.<br><br>Give one likely source of <strong>random error</strong> here, and state how they can reduce its effect.", "starter": "A likely source of random error is... They can reduce its effect by...", "answer": ["Source of random error: Human reaction time when starting/stopping the stopwatch, or slight drafts in the room.", "How to reduce it: Repeat the drop several times (at least 3–5) and calculate a mean, OR use electronic light gates to remove human reaction time."], "misconception": "Students often call human reaction time 'human error' (which is too vague for GCSE—always name the specific source!)."}, {"id": "S2-18", "strand": "Strand 2", "subStrand": "Error & Uncertainty", "discipline": "Chemistry", "year": "Year 7", "question": "A student needs to measure <strong>12 cm<sup>3</sup></strong> of water accurately. They have a 250 cm<sup>3</sup> beaker (marked every 50 cm<sup>3</sup>) and a 25 cm<sup>3</sup> measuring cylinder (marked every 0.5 cm<sup>3</sup>).<br><br>Which piece of apparatus should they choose, and why does it lower <strong>uncertainty</strong>?", "starter": "They should choose the... because it has a higher..., which means...", "answer": ["Choose the 25 cm³ measuring cylinder.", "It has much higher resolution (0.5 cm³ divisions vs. 50 cm³ divisions), so the uncertainty in the measurement is much smaller (±0.25 cm³ vs. guessing)."], "misconception": "Students often confuse 'precision/resolution' with 'accuracy', or pick a beaker because it is easier to pour into."}, {"id": "S2-19", "strand": "Strand 2", "subStrand": "Error & Uncertainty", "discipline": "Chemistry", "year": "Year 8", "question": "A student measures the temperature change of a reaction 4 times:<br><table class='mini-table'><tr><th>Trial 1</th><th>Trial 2</th><th>Trial 3</th><th>Trial 4</th></tr><tr><td>+8.2 °C</td><td>+8.4 °C</td><td>+3.1 °C</td><td>+8.3 °C</td></tr></table><br>Identify the <strong>anomalous result</strong>, suggest one possible cause, and state what the student should do before calculating the mean.", "starter": "The anomalous result is... A possible cause is... Before calculating the mean, the student should...", "answer": ["Anomaly: Trial 3 (+3.1 °C), as it does not fit the close cluster of the other three readings.", "Possible cause: Added less reactant, forgot to stir, or read the thermometer too early/late.", "Action: Exclude +3.1 °C from the mean calculation (mean of the other three = 8.3 °C) and ideally repeat that trial."], "misconception": "Students often include obvious anomalies in their mean calculation, dragging the average far off the true value."}, {"id": "S2-20", "strand": "Strand 2", "subStrand": "Error & Uncertainty", "discipline": "Physics", "year": "Year 8", "question": "Two archers shoot 4 arrows at a target. Archer A's arrows are all tightly clustered together, but 15 cm to the left of the bullseye. Archer B's arrows are spread all around the bullseye.<br><br>Use the words <strong>accurate</strong> and <strong>precise</strong> to describe Archer A's shots.", "starter": "Archer A's shots are... because they are closely clustered, but they are not... because...", "answer": ["Archer A is <strong>precise</strong> (all measurements/shots are very close to each other—small spread).", "Archer A is <strong>not accurate</strong> (the cluster is far from the true value/bullseye, suggesting a systematic error like misaligned sights)."], "misconception": "Students almost always use 'accurate' and 'precise' as synonyms in everyday English."}, {"id": "S2-21", "strand": "Strand 2", "subStrand": "Error & Uncertainty", "discipline": "Biology", "year": "Year 8", "question": "In a photosynthesis practical, students count oxygen bubbles released by pondweed in 1 minute. Give <strong>two sources of uncertainty</strong> in counting bubbles, and suggest an improvement to the apparatus.", "starter": "Counting bubbles has high uncertainty because... A better method would be to...", "answer": ["Sources of uncertainty: Bubbles vary in size (not equal volumes of gas); fast streams of bubbles are easy to miscount.", "Improvement: Collect the oxygen gas in an inverted measuring cylinder or gas syringe to measure the exact volume in cm³."], "misconception": "Students often assume every bubble has the exact same volume of gas."}, {"id": "S2-22", "strand": "Strand 2", "subStrand": "Error & Uncertainty", "discipline": "Chemistry", "year": "Year 8", "question": "When measuring liquid volume in a measuring cylinder, a student reads the scale from above at an angle instead of at eye level with the bottom of the meniscus.<br><br>What is this error called, and how does it affect the measurement?", "starter": "This is called a... error. Reading from above makes the measurement appear...", "answer": ["Parallax error (a systematic error if done consistently from the same wrong angle, or random if the angle varies).", "Reading from above makes the volume look lower/different than the true value; always keep eyes level with the bottom of the meniscus."], "misconception": "Students often read the top edges of the curved meniscus instead of the lowest point in the centre."}, {"id": "S2-23", "strand": "Strand 2", "subStrand": "Error & Uncertainty", "discipline": "Physics", "year": "Year 9", "question": "A student measures the thickness of a single sheet of printer paper using a standard 30 cm ruler (1 mm divisions) and gets 'about 0 mm'.<br><br>Explain how they can use the <strong>exact same ruler</strong> to measure the thickness of one sheet with much lower percentage uncertainty.", "starter": "Instead of measuring one sheet, they should measure... and then...", "answer": ["Stack a large number of identical sheets (e.g., 100 or 500 sheets from a ream), measure the total thickness in mm, and divide by the number of sheets.", "Why it works: The ruler's ±0.5 mm uncertainty is shared across 500 sheets, reducing percentage uncertainty by 500 times."], "misconception": "Students often think you need expensive specialist equipment (like a micrometer) when measuring multiples solves the problem brilliantly."}, {"id": "S2-24", "strand": "Strand 2", "subStrand": "Error & Uncertainty", "discipline": "Chemistry", "year": "Year 9", "question": "In the 'disappearing cross' rate of reaction practical, students time how long it takes for a cloudy sulfur precipitate to hide a black X drawn under the flask.<br><br>Why is the endpoint a major source of <strong>uncertainty</strong>, and how could you make it more objective?", "starter": "The endpoint has high uncertainty because deciding when the cross disappears is... It could be made more objective by...", "answer": ["Subjectivity: Different people have different eyesight and judge the exact moment the cross 'disappears' differently.", "Objective improvement: Use a light sensor / data logger to measure when light intensity drops to a fixed threshold, OR have the same person judge all trials."], "misconception": "Students often blame the stopwatch rather than the subjective visual judgement."}, {"id": "S2-25", "strand": "Strand 2", "subStrand": "Error & Uncertainty", "discipline": "Physics", "year": "Year 9", "question": "A student repeats a spring extension measurement 3 times with a 4 N weight and gets: <strong>12.0 cm, 12.6 cm, 12.3 cm</strong>.<br><br>Calculate the mean and estimate the <strong>uncertainty</strong> (half the range: ±(max − min) ÷ 2).", "starter": "The mean is... The range is..., so half the range gives an uncertainty of ±...", "answer": ["Mean = (12.0 + 12.6 + 12.3) ÷ 3 = 12.3 cm.", "Range = 12.6 − 12.0 = 0.6 cm.", "Uncertainty = ±(0.6 ÷ 2) = ±0.3 cm. Final value: <strong>12.3 ± 0.3 cm</strong>."], "misconception": "Students often report the full range (±0.6 cm) instead of half the range (±0.3 cm)."}, {"id": "S2-26", "strand": "Strand 2", "subStrand": "Error & Uncertainty", "discipline": "Biology", "year": "Year 9", "question": "Two lab groups test how salt concentration affects potato chip mass. Group A repeats their own method 3 times and gets nearly identical numbers. Group B uses a different balance and fresh potatoes, and gets the exact same trend.<br><br>Which group demonstrates <strong>repeatability</strong>, and which demonstrates <strong>reproducibility</strong>?", "starter": "Group A demonstrates... because..., while Group B demonstrates... because...", "answer": ["Group A demonstrates <strong>repeatability</strong>: the same person, same equipment, and same method produce similar results.", "Group B demonstrates <strong>reproducibility</strong>: a different team/equipment/method produces consistent results."], "misconception": "Repeatability vs. reproducibility is one of the most frequently swapped definitions in GCSE Science."}, {"id": "S2-27", "strand": "Strand 2", "subStrand": "Error & Uncertainty", "discipline": "Physics", "year": "Year 9", "question": "A student measures the time for a pendulum to make 1 swing and gets 1.4 s. Their teacher tells them to time <strong>10 complete swings</strong> and divide by 10.<br><br>Explain why timing 10 swings reduces the effect of reaction time error.", "starter": "Timing 10 swings reduces error because the human reaction time is only included..., and when you divide by 10...", "answer": ["Reaction time error (~0.2 s) only happens once at the start and once at the end—not on every swing.", "Dividing the total time by 10 also divides the reaction time error by 10 (from ~0.2 s down to ~0.02 s per swing)."], "misconception": "Students often think timing 10 swings means 10 times more error, when in fact it reduces percentage uncertainty tenfold."}, {"id": "S2-28", "strand": "Strand 2", "subStrand": "Error & Uncertainty", "discipline": "Chemistry", "year": "Year 9", "question": "A student measures the temperature rise of an exothermic reaction in an uninsulated glass beaker with no lid. Their result is 4.5 °C lower than the textbook value.<br><br>Is heat loss to the surroundings a <strong>random</strong> or <strong>systematic</strong> error? Suggest two ways to minimise it.", "starter": "Heat loss is a... error because it always makes the measured temperature... To minimise it, we could...", "answer": ["Systematic error: heat always escapes to the cooler room, consistently making the measured temperature rise lower than the true value.", "Minimise by: using an insulated container (e.g., lagged beaker/calorimeter) and adding a lid to reduce heat loss by conduction and convection."], "misconception": "Students often classify heat loss as a random error because they can't see it happening."}, {"id": "S2-29", "strand": "Strand 2", "subStrand": "Error & Uncertainty", "discipline": "Biology", "year": "Year 8", "question": "A student wants to see if caffeine helps cress seeds germinate faster. They put 10 seeds on damp cotton wool with coffee on a sunny windowsill, and 10 seeds on damp cotton wool with water in a dark cupboard.<br><br>Explain why their experiment is <strong>not valid</strong>.", "starter": "This experiment is not valid because the student changed more than one variable: they changed... as well as...", "answer": ["Not a fair test: light intensity (and probably temperature) was not controlled.", "You cannot tell whether any difference in growth was caused by the caffeine or by the sunlight/warmth.", "To make it valid, both dishes must be kept in the exact same location with the same light, temperature, and volume of liquid."], "misconception": "Students often say 'it's not accurate' when the real flaw is lack of <strong>validity</strong> (failure to control variables)."}, {"id": "S2-30", "strand": "Strand 2", "subStrand": "Error & Uncertainty", "discipline": "Physics", "year": "Year 9", "question": "A student plots a graph of Force (x-axis) against Extension (y-axis) for a spring. The line of best fit is perfectly straight, but it crosses the y-axis at <strong>+1.5 cm</strong> instead of (0, 0).<br><br>What does this y-intercept tell you about the student's measurements?", "starter": "A straight line not passing through the origin indicates a... error, likely because...", "answer": ["Indicates a <strong>systematic (zero) error</strong>.", "Likely cause: the student forgot to subtract the original unstretched length of the spring (or misread the zero mark on the ruler by 1.5 cm)."], "misconception": "Students often force their line of best fit through (0, 0) even when the data clearly reveals a zero error."}, {"id": "S3-01", "strand": "Strand 3", "subStrand": "Maths for Meaning", "discipline": "Biology", "year": "Year 7", "question": "A student measures the resting pulse rate of 5 classmates: <strong>68, 72, 70, 74, and 136 bpm</strong>.<br><br>Explain why the <strong>median (72 bpm)</strong> gives a more scientifically meaningful typical value here than the <strong>mean (84 bpm)</strong>.", "starter": "The median is more meaningful here because the single outlier of... pulls the mean...", "answer": ["The extreme outlier (136 bpm—perhaps a student who just ran upstairs) pulls the mean up to 84 bpm, which is higher than 4 out of 5 students.", "The median (72 bpm) is unaffected by extreme anomalies and better represents the typical resting pulse of the group."], "misconception": "Students automatically calculate the mean in every context without checking whether an outlier distorts it."}, {"id": "S3-02", "strand": "Strand 3", "subStrand": "Maths for Meaning", "discipline": "Chemistry", "year": "Year 7", "question": "When 4.0 g of magnesium reacts with oxygen, the white ash (magnesium oxide) has a mass of <strong>6.6 g</strong>. A student says: <em>\"New atoms must have been created!\"</em><br><br>Use the numbers to explain what actually happened scientifically.", "starter": "No new atoms were created. The mass increased by... g because...", "answer": ["Mass increased by 6.6 − 4.0 = 2.6 g.", "By conservation of mass, no atoms are created—2.6 g of oxygen gas from the air chemically bonded with the magnesium."], "misconception": "Students often think gases have zero mass, so a mass increase feels like 'creating matter'."}, {"id": "S3-03", "strand": "Strand 3", "subStrand": "Maths for Meaning", "discipline": "Physics", "year": "Year 7", "question": "A student calculates the speed of a walking classmate and writes down <strong>142 m/s</strong>.<br><br>Without even seeing their working, how can you tell this number is scientifically impossible? What error did they likely make?", "starter": "This value is impossible because normal human walking speed is around... The student likely...", "answer": ["Normal human walking speed is about 1.4–1.5 m/s; 142 m/s is over 300 mph (faster than a Formula 1 car!).", "Likely error: Forgot to convert centimetres to metres (off by a factor of 100) or multiplied instead of dividing."], "misconception": "Students often copy whatever their calculator displays without doing a 'sense check' against real-world scale."}, {"id": "S3-04", "strand": "Strand 3", "subStrand": "Maths for Meaning", "discipline": "Biology", "year": "Year 8", "question": "Two potato cylinders are placed in sugar solution:<br><table class='mini-table'><tr><th>Potato</th><th>Start Mass</th><th>End Mass</th><th>Change</th></tr><tr><td>A (Small)</td><td>2.0 g</td><td>1.6 g</td><td>−0.4 g</td></tr><tr><td>B (Large)</td><td>8.0 g</td><td>7.2 g</td><td>−0.8 g</td></tr></table><br>A student claims Potato B lost water at a greater proportion because −0.8 g is bigger than −0.4 g. Use <strong>percentage change</strong> to prove them wrong.", "starter": "Comparing raw mass is unfair because they started at different masses. Potato A lost...%, whereas Potato B only lost...%", "answer": ["Potato A: (−0.4 ÷ 2.0) × 100 = <strong>−20%</strong>.", "Potato B: (−0.8 ÷ 8.0) × 100 = <strong>−10%</strong>.", "Scientific meaning: Potato A actually lost twice the proportion of its mass (likely because smaller pieces have a larger surface-area-to-volume ratio)."], "misconception": "Students often compare raw changes instead of percentage changes when starting masses differ."}, {"id": "S3-05", "strand": "Strand 3", "subStrand": "Maths for Meaning", "discipline": "Chemistry", "year": "Year 8", "question": "Solution A has <strong>pH 3</strong> and Solution B has <strong>pH 5</strong>. A student says: <em>\"Solution A is slightly more acidic—about 2 times stronger.\"</em><br><br>Knowing that each 1-unit drop on the pH scale means <strong>10× more hydrogen ions (H<sup>+</sup>)</strong>, what does the difference between pH 3 and pH 5 actually mean?", "starter": "Because the pH scale is logarithmic (×10 per unit), a drop of 2 pH units means Solution A is...", "answer": ["A 2-unit difference means 10 × 10 = <strong>100 times</strong> higher concentration of H⁺ ions.", "Solution A is 100 times more acidic than Solution B, not 2 times."], "misconception": "Students assume the pH scale is linear rather than powers of ten."}, {"id": "S3-06", "strand": "Strand 3", "subStrand": "Maths for Meaning", "discipline": "Physics", "year": "Year 8", "question": "A kettle transfers <strong>100,000 J</strong> of electrical energy. <strong>85,000 J</strong> heats the water and <strong>15,000 J</strong> warms the plastic casing and surrounding air.<br><br>What does the efficiency of <strong>85%</strong> tell you about the kettle, and why can efficiency never be 105%?", "starter": "An efficiency of 85% means that 85% of the input energy is... Efficiency can never exceed 100% because...", "answer": ["85% of the electrical energy is transferred usefully to the thermal store of the water, while 15% is dissipated (wasted) to the surroundings.", "Efficiency cannot exceed 100% due to conservation of energy—energy cannot be created."], "misconception": "Students sometimes get >100% by putting total input on top of the fraction and fail to spot that it breaks conservation of energy."}, {"id": "S3-07", "strand": "Strand 3", "subStrand": "Maths for Meaning", "discipline": "Biology", "year": "Year 9", "question": "A mouse has a surface-area-to-volume ratio of <strong>6 : 1</strong>. An elephant has a surface-area-to-volume ratio of <strong>0.05 : 1</strong>.<br><br>What do these numbers mean for how quickly each animal loses body heat?", "starter": "Because the mouse has a much larger surface area relative to its volume, it...", "answer": ["The mouse loses heat to its surroundings very rapidly per gram of body mass, so it needs a high metabolic rate and must eat frequently.", "The elephant loses heat very slowly relative to its huge volume—which is why elephants have large thin ears to help radiate excess heat."], "misconception": "Students often think bigger animals have a larger surface-area-to-volume ratio because they have a larger surface area."}, {"id": "S3-08", "strand": "Strand 3", "subStrand": "Maths for Meaning", "discipline": "Chemistry", "year": "Year 9", "question": "A student measures the volume of gas produced in a reaction every 10 seconds:<br><table class='mini-table'><tr><th>Time (s)</th><td>0</td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td></tr><tr><th>Gas (cm³)</th><td>0</td><td>28</td><td>44</td><td>50</td><td>50</td><td>50</td></tr></table><br>Describe what the numbers show about the <strong>rate of reaction</strong> between 0–30 s and after 30 s, and explain why it changes.", "starter": "The rate is fastest at the start because..., then slows down, and after 30 s the rate is zero because...", "answer": ["Fastest between 0–10 s (+28 cm³), slows down between 10–30 s (+16 cm³, then +6 cm³) as reactant particles are used up and collide less frequently.", "After 30 s, the volume stays constant at 50 cm³—rate is zero because at least one reactant has completely run out (limiting reactant)."], "misconception": "Students often think a flat horizontal line on a product-vs-time graph means 'the reaction is going at a steady speed' instead of 'stopped'."}, {"id": "S3-09", "strand": "Strand 3", "subStrand": "Maths for Meaning", "discipline": "Physics", "year": "Year 9", "question": "A student calculates the resistance of a resistor using a calculator and writes <strong>4.666666667 Ω</strong> from measurements of 7.0 V and 1.5 A.<br><br>Why is writing 10 digits scientifically misleading? What should they write instead?", "starter": "Writing 10 digits is misleading because the original measurements were only recorded to..., so the answer should be rounded to...", "answer": ["You cannot claim more precision in a calculated answer than in your least precise input measurement.", "7.0 V and 1.5 A are both given to <strong>2 significant figures</strong>, so the answer should be reported as <strong>4.7 Ω</strong>."], "misconception": "Students often believe writing every digit on the calculator makes their answer 'more accurate'."}, {"id": "S3-10", "strand": "Strand 3", "subStrand": "Maths for Meaning", "discipline": "General", "year": "Year 8", "question": "A news report says: <em>\"Eating processed meat increases the risk of a rare illness by 50%!\"</em> The baseline lifetime risk in the population is <strong>2 in 1,000</strong>.<br><br>Calculate the new risk out of 1,000 and explain why '50% increase' sounds scarier than the absolute numbers.", "starter": "A 50% increase on 2 in 1,000 takes the risk to... in 1,000. The percentage sounds scarier because...", "answer": ["50% of 2 is 1, so the risk increases from 2 in 1,000 (0.2%) to <strong>3 in 1,000 (0.3%)</strong>.", "Relative risk (+50%) sounds dramatic, whereas absolute risk (+1 extra case per 1,000 people) puts the real-world impact into perspective."], "misconception": "Students often confuse a '50% increase' with 'a 50% chance of getting the illness'."}, {"id": "S3-11", "strand": "Strand 3", "subStrand": "Maths for Meaning", "discipline": "Biology", "year": "Year 9", "question": "A human red blood cell is about <strong>8 × 10<sup>−6</sup> m</strong> wide, while a typical virus is about <strong>8 × 10<sup>−8</sup> m</strong> wide.<br><br>How many orders of magnitude (powers of 10) larger is the red blood cell than the virus, and why does this matter for viewing them in school labs?", "starter": "The red blood cell is... orders of magnitude (or... times) larger, which means...", "answer": ["2 orders of magnitude larger (10² = <strong>100 times</strong> wider).", "Practical meaning: Red blood cells can be seen with a standard school light microscope, but viruses are too small and require an electron microscope."], "misconception": "Students often get confused by negative exponents, thinking 10⁻⁸ is bigger than 10⁻⁶."}, {"id": "S3-12", "strand": "Strand 3", "subStrand": "Maths for Meaning", "discipline": "Chemistry", "year": "Year 9", "question": "A student tests two fuels by burning them under a beaker of water:<br><table class='mini-table'><tr><th>Fuel</th><th>Mass burned</th><th>Temp rise</th></tr><tr><td>Fuel X</td><td>1.0 g</td><td>+12 °C</td></tr><tr><td>Fuel Y</td><td>2.5 g</td><td>+20 °C</td></tr></table><br>Which fuel releases more energy <strong>per gram</strong>, and why would comparing only the temperature rise be misleading?", "starter": "Comparing only temperature rise is misleading because different masses were burned. Per gram, Fuel X gives..., while Fuel Y gives...", "answer": ["Fuel X: 12 °C ÷ 1.0 g = <strong>12 °C/g</strong>.", "Fuel Y: 20 °C ÷ 2.5 g = <strong>8 °C/g</strong>.", "Fuel X transfers more energy per gram, even though Fuel Y gave a higher raw temperature rise simply because 2.5× more fuel was burned."], "misconception": "Students often pick the highest raw number (+20 °C) without normalising per unit mass."}, {"id": "S3-13", "strand": "Strand 3", "subStrand": "Equations in Context", "discipline": "Physics", "year": "Year 7", "equation": "Speed = Distance ÷ Time   (v = s ÷ t)", "question": "A cyclist travels <strong>600 m</strong> in <strong>2 minutes</strong>. A student substitutes the numbers straight in: 600 ÷ 2 = 300 m/s.<br><br>Spot the unit mistake, calculate the true speed in m/s, and explain why 300 m/s is unrealistic for a bicycle.", "starter": "The student forgot to convert... into... The correct speed is..., which makes sense because...", "answer": ["Unit mistake: 2 minutes was not converted to seconds (2 × 60 = 120 s).", "True speed: 600 m ÷ 120 s = <strong>5 m/s</strong>.", "Sense check: 300 m/s is nearly the speed of sound; 5 m/s (~11 mph) is a realistic cycling speed."], "misconception": "Even when equations are provided on an exam sheet, forgetting SI unit conversions is the #1 cause of lost marks."}, {"id": "S3-14", "strand": "Strand 3", "subStrand": "Equations in Context", "discipline": "Physics", "year": "Year 7", "equation": "Density = Mass ÷ Volume   (ρ = m ÷ V)", "question": "A mystery metal cube has a mass of <strong>54 g</strong> and a volume of <strong>20 cm<sup>3</sup></strong>. Pure aluminium has a density of 2.7 g/cm<sup>3</sup>; pure iron is 7.9 g/cm<sup>3</sup>.<br><br>Use the equation to identify which metal the cube is most likely made of, and state whether it will float or sink in water (1.0 g/cm<sup>3</sup>).", "starter": "Using the equation, the density is... g/cm³. This matches..., and it will... in water because...", "answer": ["Density = 54 ÷ 20 = <strong>2.7 g/cm³</strong>.", "Matches <strong>aluminium</strong>.", "It will <strong>sink</strong> in water because its density (2.7 g/cm³) is greater than water's density (1.0 g/cm³)."], "misconception": "Students often compute the number correctly but forget to connect the value back to the scientific question (identification/floating)."}, {"id": "S3-15", "strand": "Strand 3", "subStrand": "Equations in Context", "discipline": "Physics", "year": "Year 8", "equation": "Pressure = Force ÷ Area   (P = F ÷ A)", "question": "A 600 N person stands on snow wearing normal boots (total area 0.03 m<sup>2</sup>) vs. snowshoes (total area 0.30 m<sup>2</sup>).<br><br>Without even reaching for a calculator, use the equation to explain <strong>by what factor</strong> the pressure changes when wearing snowshoes, and why this stops them sinking.", "starter": "Increasing the area by a factor of... reduces the pressure by..., which means...", "answer": ["The area increases by a factor of <strong>10</strong> (0.03 → 0.30 m²), while the force (weight) stays the same.", "Therefore, the pressure is <strong>10 times smaller</strong> (from 20,000 Pa down to 2,000 Pa).", "Lower pressure means the snow can support the person's weight without collapsing beneath them."], "misconception": "Students often think snowshoes reduce your weight (force) rather than spreading the same force over a larger area."}, {"id": "S3-16", "strand": "Strand 3", "subStrand": "Equations in Context", "discipline": "Physics", "year": "Year 8", "equation": "Weight = Mass × Gravitational Field Strength   (W = m × g)", "question": "An astronaut has a mass of <strong>70 kg</strong>. On Earth, g = 9.8 N/kg; on the Moon, g = 1.6 N/kg.<br><br>Compare the astronaut's <strong>mass</strong> and <strong>weight</strong> on the Moon versus Earth, and explain what the difference means scientifically.", "starter": "On the Moon, the astronaut's mass stays... because..., whereas their weight drops to... because...", "answer": ["Mass stays <strong>70 kg</strong> everywhere (it measures the amount of matter in the body).", "Weight on Earth = 70 × 9.8 = <strong>686 N</strong>; Weight on Moon = 70 × 1.6 = <strong>112 N</strong>.", "Weight is a gravitational force, so it is about 6 times smaller on the Moon."], "misconception": "Students constantly confuse mass (kg) and weight (N) because everyday scales say 'weight in kg'."}, {"id": "S3-17", "strand": "Strand 3", "subStrand": "Equations in Context", "discipline": "Biology", "year": "Year 8", "equation": "Magnification = Image Size ÷ Actual Size   (M = I ÷ A)", "question": "Under a microscope, a cheek cell image measures <strong>24 mm</strong> wide. The magnification is <strong>×400</strong>.<br><br>Calculate the actual size of the cell in <strong>mm</strong>, then convert it to <strong>μm</strong> (1 mm = 1,000 μm). Why do biologists prefer μm here?", "starter": "Rearranging the equation gives Actual Size = ... = ... mm, which is ... μm. Biologists prefer μm because...", "answer": ["Actual Size = 24 mm ÷ 400 = <strong>0.06 mm</strong>.", "In micrometres: 0.06 × 1,000 = <strong>60 μm</strong>.", "Meaning: Micrometres avoid awkward tiny decimals with lots of leading zeros, making cell sizes easier to compare."], "misconception": "Students often divide instead of multiply when converting mm to μm."}, {"id": "S3-18", "strand": "Strand 3", "subStrand": "Equations in Context", "discipline": "Physics", "year": "Year 9", "equation": "Kinetic Energy = ½ × mass × (speed)²   (Eₖ = 0.5 × m × v²)", "question": "A car doubles its speed from <strong>10 m/s</strong> to <strong>20 m/s</strong>.<br><br>Use the equation to explain what happens to its kinetic energy, and what this means for the car's <strong>braking distance</strong>.", "starter": "Because speed is squared (v²) in the equation, doubling the speed increases kinetic energy by a factor of..., which means...", "answer": ["Doubling v multiplies v² by 2² = <strong>4</strong>, so kinetic energy becomes <strong>4 times larger</strong>.", "Braking meaning: The brakes must do 4 times as much work to stop the car, so braking distance quadruples—explaining why small speed increases dramatically worsen crash severity."], "misconception": "Students almost always guess that doubling speed doubles kinetic energy and braking distance."}, {"id": "S3-19", "strand": "Strand 3", "subStrand": "Equations in Context", "discipline": "Physics", "year": "Year 9", "equation": "Power = Energy Transferred ÷ Time   (P = E ÷ t)", "question": "Kettle A (2,000 W) boils a mug of water in 45 seconds. Kettle B (1,000 W) boils the exact same amount of water in 90 seconds.<br><br>Which kettle transfers <strong>more total energy</strong> to boil the water? Explain using the equation.", "starter": "Using E = P × t, Kettle A transfers... J and Kettle B transfers... J, which means...", "answer": ["Kettle A: E = 2,000 × 45 = <strong>90,000 J</strong>. Kettle B: E = 1,000 × 90 = <strong>90,000 J</strong>.", "They transfer the <strong>exact same total energy</strong>! Kettle A simply transfers energy twice as fast (higher power)."], "misconception": "Students frequently equate 'higher power' with 'uses more total energy overall'."}, {"id": "S3-20", "strand": "Strand 3", "subStrand": "Equations in Context", "discipline": "Chemistry", "year": "Year 9", "equation": "Concentration = Mass of Solute ÷ Volume of Solution   (c = m ÷ V)", "question": "A student dissolves <strong>15 g</strong> of salt in <strong>0.5 dm<sup>3</sup></strong> of water, then adds another 0.5 dm<sup>3</sup> of pure water.<br><br>What happens to (a) the mass of salt, and (b) the concentration? Explain what this means at the particle level.", "starter": "Adding more water leaves the mass of salt..., while the concentration... At the particle level, this means...", "answer": ["(a) Mass of salt stays <strong>15 g</strong>.", "(b) Volume doubles (0.5 → 1.0 dm³), so concentration halves (from 30 g/dm³ to <strong>15 g/dm³</strong>).", "Particle meaning: The same number of salt particles are spread out in twice the volume, so there are half as many particles per unit volume."], "misconception": "Students sometimes think diluting a solution destroys or removes some of the solute particles."}, {"id": "S3-21", "strand": "Strand 3", "subStrand": "Equations in Context", "discipline": "Physics", "year": "Year 9", "equation": "Wave Speed = Frequency × Wavelength   (v = f × λ)", "question": "Sound travels through air at a constant speed of <strong>340 m/s</strong>. A flute plays a higher-pitched note (doubling the frequency from 400 Hz to 800 Hz).<br><br>Use the equation to predict what happens to the <strong>wavelength</strong> of the sound wave.", "starter": "Since wave speed stays constant at 340 m/s, doubling the frequency means the wavelength must...", "answer": ["Wavelength must <strong>halve</strong> (from 0.85 m to 0.425 m).", "Inverse relationship: When speed is constant, higher frequency waves have shorter wavelengths."], "misconception": "Students often think higher-pitched sounds travel faster through the air."}, {"id": "S3-22", "strand": "Strand 3", "subStrand": "Discipline-Specific Maths", "discipline": "Biology", "year": "Year 7", "question": "<strong>[Biology Sampling]</strong> A student wants to estimate the number of dandelions on a 500 m<sup>2</sup> school field. They place a 1 m<sup>2</sup> quadrat in the <strong>3 sunniest patches</strong> they can see and count 14, 16, and 15 dandelions.<br><br>Why will multiplying their mean (15) by 500 give a <strong>biased estimate</strong>? How should they improve their sampling?", "starter": "Their estimate will be biased (too high) because they chose patches..., instead of using...", "answer": ["Selection bias: Choosing sunny patches with lots of flowers overestimates the true population across the whole field.", "Improvement: Use <strong>random sampling</strong> (e.g., random number generator for grid coordinates) and take a larger number of quadrats (e.g., 10–20)."], "misconception": "Students often think 'throwing a quadrat with your eyes closed' is truly random (it still clusters near the thrower)."}, {"id": "S3-23", "strand": "Strand 3", "subStrand": "Discipline-Specific Maths", "discipline": "Physics", "year": "Year 8", "question": "<strong>[Physics — Area Under a Graph]</strong> A car travels at a steady speed of <strong>15 m/s</strong> for <strong>20 seconds</strong> on a velocity–time graph, forming a rectangle.<br><br>What physical quantity does the <strong>area under a velocity–time graph</strong> represent, and what is its value here?", "starter": "The area under a velocity–time graph represents... Calculating length × height gives...", "answer": ["The area under a velocity–time graph represents <strong>distance travelled</strong> (displacement).", "Area = 15 m/s × 20 s = <strong>300 m</strong>."], "misconception": "Students frequently confuse the gradient (acceleration) with the area under the graph (distance)."}, {"id": "S3-24", "strand": "Strand 3", "subStrand": "Discipline-Specific Maths", "discipline": "Chemistry", "year": "Year 8", "question": "<strong>[Chemistry Sampling]</strong> Environmental chemists test river water near a factory for lead pollution. Why must they take samples at <strong>multiple depths and locations</strong> (upstream and downstream) rather than one bottle from the riverbank?", "starter": "Taking only one sample is unreliable because pollutants may not be... Sampling upstream acts as a...", "answer": ["Water is not uniformly mixed—pollutants may concentrate near the bed, surface, or factory outflow pipe.", "Upstream samples act as a <strong>control/baseline</strong> to check whether lead was already present before the factory."], "misconception": "Students often assume a single scoop of water or soil represents an entire river or field."}, {"id": "S3-25", "strand": "Strand 3", "subStrand": "Discipline-Specific Maths", "discipline": "Physics", "year": "Year 9", "question": "<strong>[Physics — Area Under a Graph]</strong> A sprinter accelerates uniformly from <strong>0 m/s to 10 m/s</strong> in <strong>4 seconds</strong>. On a velocity–time graph, this forms a right-angled triangle.<br><br>Calculate the distance covered using the area of the triangle (½ × base × height), and explain why it is half of 40 m.", "starter": "Using ½ × base × height gives... m. It is half of 40 m because...", "answer": ["Area = ½ × 4 s × 10 m/s = <strong>20 m</strong>.", "Scientific meaning: The sprinter wasn't running at 10 m/s the whole time—their average speed during acceleration was 5 m/s (half the top speed)."], "misconception": "Students often forget the ½ and multiply 10 × 4 = 40 m, treating accelerating motion as constant top speed."}, {"id": "S3-26", "strand": "Strand 3", "subStrand": "Discipline-Specific Maths", "discipline": "Biology", "year": "Year 8", "question": "<strong>[Biology Transect]</strong> A student wants to see how light intensity under a large oak tree affects grass cover. Should they use <strong>random quadrats</strong> across the whole park or a <strong>belt transect</strong> starting at the tree trunk?<br><br>Justify your choice.", "starter": "They should use a... because they are investigating a gradual change across...", "answer": ["Use a <strong>belt transect</strong> (placing quadrats at regular intervals along a tape measure from the trunk outwards).", "Reason: Transects measure how species distribution changes along an environmental gradient (from deep shade to full sun)."], "misconception": "Students often mix up when to use random sampling (estimating total population) vs. systematic transect sampling (investigating a gradient)."}, {"id": "S3-27", "strand": "Strand 3", "subStrand": "Discipline-Specific Maths", "discipline": "Chemistry", "year": "Year 8", "question": "<strong>[Chemistry Ratios]</strong> In water (H<sub>2</sub>O), the ratio of hydrogen atoms to oxygen atoms is 2 : 1. A student reacts 100 hydrogen atoms with 100 oxygen atoms.<br><br>How many water molecules can be formed, and which reactant is left over (in excess)?", "starter": "Because each water molecule needs 2 H atoms for every 1 O atom, 100 H atoms can only react with...", "answer": ["100 H atoms pair with <strong>50 O atoms</strong> to form <strong>50 water molecules</strong>.", "<strong>Oxygen</strong> is in excess (50 oxygen atoms left over); hydrogen is the limiting reactant."], "misconception": "Students often assume equal numbers of atoms means neither reactant runs out first."}, {"id": "S3-28", "strand": "Strand 3", "subStrand": "Discipline-Specific Maths", "discipline": "Physics", "year": "Year 9", "question": "<strong>[Physics Gradients]</strong> On a distance–time graph, Runner A's line is straight and steep. Runner B's line is straight and shallow, then becomes completely flat.<br><br>What does the <strong>gradient (slope)</strong> represent, and what is Runner B doing during the flat section?", "starter": "The gradient of a distance–time graph represents... Therefore, a steep line means... and a flat line means...", "answer": ["Gradient = Speed (change in distance ÷ change in time).", "Runner A is moving at a faster constant speed than Runner B.", "Flat section: Gradient is zero, so Runner B has <strong>stopped (stationary)</strong>."], "misconception": "Students often confuse a flat line on a distance–time graph (stationary) with a flat line on a velocity–time graph (constant speed)."}, {"id": "S3-29", "strand": "Strand 3", "subStrand": "Discipline-Specific Maths", "discipline": "Biology", "year": "Year 9", "question": "<strong>[Biology Probability]</strong> In a genetic cross, each child has a <strong>1 in 4 (25%)</strong> probability of inheriting a recessive condition. A couple already has 3 unaffected children.<br><br>What is the probability that their 4th child will inherit the condition? Explain why.", "starter": "The probability for the 4th child is still... because each birth is an...", "answer": ["Still <strong>1 in 4 (25%)</strong>.", "Each fertilisation is an independent random event—probability has no 'memory' of previous children."], "misconception": "Gambler's fallacy: students often believe that after 3 unaffected children, the 4th is 'guaranteed' to inherit the condition."}, {"id": "S3-30", "strand": "Strand 3", "subStrand": "Discipline-Specific Maths", "discipline": "Chemistry", "year": "Year 9", "question": "<strong>[Chemistry Percentage Yield]</strong> A chemistry class calculates they should theoretically make <strong>10.0 g</strong> of copper sulfate crystals, but after filtering and drying they only collect <strong>7.5 g</strong>.<br><br>Calculate the percentage yield and give <strong>one practical reason</strong> why it is less than 100%.", "starter": "Percentage yield = (actual ÷ theoretical) × 100 = ...%. It is below 100% because...", "answer": ["Percentage yield = (7.5 ÷ 10.0) × 100 = <strong>75%</strong>.", "Practical reasons (any one): Some product left behind on filter paper/beaker walls; incomplete reaction; small spills during transfer."], "misconception": "Students sometimes think a yield under 100% breaks the law of conservation of mass—the 'missing' mass wasn't destroyed, just lost in the apparatus or unreacted."}];
+const GLOSSARY_TERMS = [{"term": "Bias", "strand": "Strand 1", "def": "A prejudice or unfair preference that influences how data is collected, interpreted, or reported (e.g., funding bias from a company testing its own product)."}, {"term": "Impartiality", "strand": "Strand 1", "def": "Evaluating evidence fairly and objectively without letting personal opinions, emotions, or financial interests distort conclusions."}, {"term": "Evidence", "strand": "Strand 1", "def": "Observations, measurements, or data collected through investigation that support or refute a scientific claim or hypothesis."}, {"term": "Correlation", "strand": "Strand 1", "def": "A relationship or pattern where two variables change together (positive or negative). Correlation alone does NOT prove one causes the other."}, {"term": "Causation", "strand": "Strand 1", "def": "When a change in one variable directly produces a change in another variable, backed by a scientific mechanism and controlled evidence."}, {"term": "Claim vs. Counterclaim", "strand": "Strand 1", "def": "A claim is a statement proposed as true; a counterclaim challenges or opposes it using alternative reasoning or contradictory evidence."}, {"term": "Hypothesis", "strand": "Strand 1", "def": "A testable scientific prediction or proposed explanation based on prior knowledge and observation."}, {"term": "Scientific Consensus", "strand": "Strand 1", "def": "The collective agreement of the vast majority of scientists in a field, built over time through collaboration, testing, and independent verification."}, {"term": "Peer Scrutiny", "strand": "Strand 1", "def": "The process where independent experts critically check a scientist's methods, data, and reasoning before findings are accepted and published."}, {"term": "Calculated Risk", "strand": "Strand 1", "def": "Risk determined objectively using statistical data—combining the probability of an event happening with the severity of its consequences."}, {"term": "Perceived Risk", "strand": "Strand 1", "def": "How dangerous a hazard feels to an individual, often shaped by emotion, familiarity, media headlines, or sense of control rather than statistics."}, {"term": "Model", "strand": "Strand 1", "def": "A conceptual, physical, or mathematical representation of a system or process used to explain observations and make predictions."}, {"term": "Limitation", "strand": "Strand 1", "def": "A weakness or boundary in a model, method, or dataset that restricts how accurately or widely it can be applied."}, {"term": "Reasoning (Deductive / Inductive / Abductive)", "strand": "Strand 1", "def": "Logical ways scientists build conclusions: applying general rules to specifics (deductive), spotting patterns from data (inductive), or choosing the best explanation from incomplete evidence (abductive)."}, {"term": "Sustainability", "strand": "Strand 2", "def": "Meeting current needs—including in practical science—while conserving finite resources and minimising waste and environmental harm for future generations."}, {"term": "Ethics", "strand": "Strand 2", "def": "Moral principles guiding right and wrong in science, including informed consent, data privacy, honest credit, and humane treatment of living organisms."}, {"term": "Random Error", "strand": "Strand 2", "def": "Unpredictable variations in measurements (e.g., human reaction time) that cause readings to scatter above and below the true value. Reduced by repeating and taking a mean."}, {"term": "Systematic Error", "strand": "Strand 2", "def": "A consistent shift in all measurements in the same direction (e.g., an unzeroed balance or heat loss). Repeating does NOT fix it—you must fix the apparatus or method."}, {"term": "Zero Error", "strand": "Strand 2", "def": "A type of systematic error where a measuring instrument does not read zero when the true quantity is zero."}, {"term": "Uncertainty", "strand": "Strand 2", "def": "The interval within which the true value of a measurement is expected to lie, often estimated as ± half the range of repeated readings."}, {"term": "Repeatability", "strand": "Strand 2", "def": "Getting similar results when the SAME person repeats an experiment using the SAME equipment and method."}, {"term": "Reproducibility", "strand": "Strand 2", "def": "Getting consistent results when a DIFFERENT person or team carries out the investigation, possibly using different equipment or methods."}, {"term": "Validity", "strand": "Strand 2", "def": "Whether an investigation actually tests what it set out to test—requiring control variables to be kept constant so conclusions are sound."}, {"term": "Accuracy", "strand": "Strand 2", "def": "How close a measured value is to the true value."}, {"term": "Precision", "strand": "Strand 2", "def": "How closely clustered repeated measurements are to one another (small spread), regardless of whether they are close to the true value."}, {"term": "Resolution", "strand": "Strand 2", "def": "The smallest change in a quantity that a measuring instrument can detect (e.g., 1 mm on a ruler, 0.01 g on a balance)."}, {"term": "Resolution vs. Accuracy", "strand": "Strand 2", "def": "High resolution (more decimal places) does NOT guarantee accuracy—a 0.01 g digital balance with a zero error gives high-resolution but inaccurate readings."}, {"term": "Independent Variable", "strand": "Strand 2", "def": "The variable that the scientist deliberately changes or selects in an investigation."}, {"term": "Dependent Variable", "strand": "Strand 2", "def": "The variable that is measured or observed to see how it responds to changes in the independent variable."}, {"term": "Control Variable", "strand": "Strand 2", "def": "A variable that must be kept constant throughout an investigation so it does not interfere with the results (ensuring validity)."}, {"term": "Anomaly / Outlier", "strand": "Strand 3", "def": "A data point that does not fit the general pattern or cluster of results. It should be investigated, excluded from the mean, and ideally repeated."}, {"term": "Sampling", "strand": "Strand 3", "def": "Collecting a representative subset of a population or environment (e.g., random quadrats in Biology or multi-point water testing in Chemistry) to draw valid conclusions about the whole."}];
+
+// State
+let customPacks = JSON.parse(localStorage.getItem('sr_tws_custom_packs') || '[]');
+let dinPackIds = JSON.parse(localStorage.getItem('sr_tws_din_pack') || '[]');
+let seenIds = new Set();
+let currentDisplayed = [];
+let quickTestMode = false;
+let activeProjQuestion = null;
+let timerSeconds = 300;
+let timerInterval = null;
+
+function getAllQuestions() {
+  const built = BUILTIN_QUESTIONS.map(q => ({ ...q, source: 'BUILTIN', packName: 'Built-in 90' }));
+  const extras = [];
+  customPacks.forEach(p => {
+    (p.questions || []).forEach(q => {
+      extras.push({ ...q, source: 'CUSTOM', packName: p.packName || 'Custom Pack' });
+    });
+  });
+  return [...built, ...extras];
+}
+
+function updateBadges() {
+  const total = getAllQuestions().length;
+  document.getElementById('total-bank-badge').textContent = `${total} Questions`;
+  document.getElementById('pack-count').textContent = dinPackIds.length;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// Theme
+function initTheme() {
+  const saved = localStorage.getItem('sr_tws_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  document.getElementById('theme-toggle').textContent = saved === 'dark' ? 'Light Mode' : 'Dark Mode';
+}
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('sr_tws_theme', next);
+  document.getElementById('theme-toggle').textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+});
+
+// Navigation
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-' + btn.dataset.view).classList.add('active');
+    if (btn.dataset.view === 'pack') renderDinPack();
+    if (btn.dataset.view === 'glossary') renderGlossary();
+  });
+});
+
+// Filtering & Generation
+function getFilteredQuestions() {
+  const strandVal = document.getElementById('filter-strand').value;
+  const discVal = document.getElementById('filter-discipline').value;
+  const yearVal = document.getElementById('filter-year').value;
+  const srcVal = document.getElementById('filter-source').value;
+
+  return getAllQuestions().filter(q => {
+    const matchStrand = strandVal === 'ALL' || q.strand === strandVal || q.subStrand === strandVal;
+    const matchDisc = discVal === 'ALL' || q.discipline === discVal;
+    const matchYear = yearVal === 'ALL' || q.year === yearVal;
+    const matchSrc = srcVal === 'ALL' || q.source === srcVal;
+    return matchStrand && matchDisc && matchYear && matchSrc;
+  });
+}
+
+function generateQuestions() {
+  const pool = getFilteredQuestions();
+  document.getElementById('match-count').textContent = `${pool.length} matching question${pool.length === 1 ? '' : 's'}`;
+
+  if (pool.length === 0) {
+    currentDisplayed = [];
+    document.getElementById('cards-container').innerHTML = `
+      <div class="pack-empty" style="grid-column:1/-1;">
+        <h3>No questions match these filters</h3>
+        <p>Try widening your Strand, Discipline, or Year filters.</p>
+      </div>`;
+    return;
+  }
+
+  let unseen = pool.filter(q => !seenIds.has(q.id));
+  if (unseen.length < Math.min(3, pool.length)) {
+    pool.forEach(q => seenIds.delete(q.id));
+    unseen = [...pool];
+  }
+
+  // Shuffle
+  for (let i = unseen.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [unseen[i], unseen[j]] = [unseen[j], unseen[i]];
+  }
+
+  currentDisplayed = unseen.slice(0, 3);
+  currentDisplayed.forEach(q => seenIds.add(q.id));
+  renderCards();
+}
+
+function discBadgeClass(d) {
+  if (d === 'Biology') return 'b-bio';
+  if (d === 'Chemistry') return 'b-chem';
+  if (d === 'Physics') return 'b-phys';
+  return 'b-gen';
+}
+
+function renderCards() {
+  const container = document.getElementById('cards-container');
+  container.innerHTML = currentDisplayed.map(q => {
+    const inPack = dinPackIds.includes(q.id);
+    const eqHtml = q.equation ? `<div class="equation-box"><span class="equation-label">Equation Given</span>${q.equation}</div>` : '';
+    const ansHtml = (q.answer || []).map(a => `<li>${a}</li>`).join('');
+    return `
+      <div class="flashcard-wrap">
+        <div class="flashcard" id="fc-${q.id}">
+          <!-- FRONT -->
+          <div class="card-face card-front">
+            <div class="card-header">
+              <span class="badge b-strand">${q.strand}</span>
+              <span class="badge ${discBadgeClass(q.discipline)}">${q.discipline}</span>
+              <span class="badge b-year">${q.year}</span>
+              <div class="b-sub">${q.subStrand}</div>
+            </div>
+            <div class="card-body">
+              ${eqHtml}
+              <div>${q.question}</div>
+              ${q.starter ? `<div class="starter-box" id="st-${q.id}"><strong>Sentence Starter:</strong> ${q.starter}</div>` : ''}
+            </div>
+            <div class="card-footer">
+              <div class="btn-group">
+                <button class="btn btn-sm btn-red" onclick="flipCard('${q.id}')">Flip for Answer</button>
+                ${q.starter ? `<button class="btn btn-sm" onclick="toggleStarter('${q.id}')">Sentence Starter</button>` : ''}
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-sm" onclick="copyForPPT('${q.id}')" title="Copy for PowerPoint">Copy PPT</button>
+                <button class="btn btn-sm btn-dark" onclick="openProjector('${q.id}')">Project</button>
+                <button class="btn btn-sm ${inPack ? 'btn-red' : ''}" onclick="togglePack('${q.id}')">${inPack ? 'In Pack ✓' : '+ DIN Pack'}</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BACK -->
+          <div class="card-face card-back">
+            <div class="card-header">
+              <span class="badge b-year">MARK SCHEME</span>
+              <span class="badge b-strand">${q.id}</span>
+              <div class="b-sub">${q.subStrand} (${q.year})</div>
+            </div>
+            <div class="card-body">
+              <strong>Model Answer / Mark Points:</strong>
+              <ul class="ms-list">${ansHtml}</ul>
+              ${q.misconception ? `<div class="misconception-box"><strong>Teacher Note / Common Misconception:</strong><br>${q.misconception}</div>` : ''}
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-sm btn-dark" onclick="flipCard('${q.id}')">Flip to Question</button>
+              <button class="btn btn-sm ${inPack ? 'btn-red' : ''}" onclick="togglePack('${q.id}')">${inPack ? 'In Pack ✓' : '+ DIN Pack'}</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+window.flipCard = function(id) {
+  const el = document.getElementById('fc-' + id);
+  if (el) el.classList.toggle('flipped');
+};
+
+window.toggleStarter = function(id) {
+  const el = document.getElementById('st-' + id);
+  if (el) el.classList.toggle('show');
+};
+
+function stripHtml(html) {
+  const div = document.createElement('div');
+  div.innerHTML = html.replace(/<br\s*\/?>/gi, '\n').replace(/<\/tr>/gi, '\n').replace(/<\/td>|<\/th>/gi, ' | ');
+  return div.textContent || div.innerText || '';
+}
+
+window.copyForPPT = function(id) {
+  const q = getAllQuestions().find(x => x.id === id);
+  if (!q) return;
+  let text = `DO IT NOW — THINKING & WORKING SCIENTIFICALLY (${q.year} ${q.discipline})\n`;
+  text += `[${q.strand}: ${q.subStrand}]\n\n`;
+  if (q.equation) text += `EQUATION GIVEN: ${q.equation}\n\n`;
+  text += stripHtml(q.question).trim();
+  if (q.starter) text += `\n\nSentence Starter: ${q.starter}`;
+  navigator.clipboard.writeText(text).then(() => showToast('Copied formatted question for PowerPoint!'));
+};
+
+window.togglePack = function(id) {
+  const idx = dinPackIds.indexOf(id);
+  if (idx >= 0) {
+    dinPackIds.splice(idx, 1);
+    showToast('Removed from My DIN Pack');
+  } else {
+    dinPackIds.push(id);
+    showToast('Added to My DIN Pack');
+  }
+  localStorage.setItem('sr_tws_din_pack', JSON.stringify(dinPackIds));
+  updateBadges();
+  renderCards();
+  if (document.getElementById('view-pack').classList.contains('active')) renderDinPack();
+};
+
+// Projector Mode & Timer
+function updateTimerDisplay() {
+  const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+  const s = String(timerSeconds % 60).padStart(2, '0');
+  const disp = document.getElementById('timer-display');
+  disp.textContent = `${m}:${s}`;
+  disp.classList.toggle('urgent', timerSeconds <= 30 && timerSeconds > 0);
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  document.getElementById('timer-start').textContent = 'Start';
+}
+
+document.getElementById('timer-start').addEventListener('click', () => {
+  if (timerInterval) {
+    stopTimer();
+  } else {
+    if (timerSeconds <= 0) timerSeconds = 300;
+    document.getElementById('timer-start').textContent = 'Pause';
+    timerInterval = setInterval(() => {
+      if (timerSeconds > 0) {
+        timerSeconds--;
+        updateTimerDisplay();
+      } else {
+        stopTimer();
+        showToast('5-Minute Do It Now Timer Finished!');
+      }
+    }, 1000);
+  }
+});
+document.getElementById('timer-reset-5').addEventListener('click', () => { stopTimer(); timerSeconds = 300; updateTimerDisplay(); });
+document.getElementById('timer-reset-3').addEventListener('click', () => { stopTimer(); timerSeconds = 180; updateTimerDisplay(); });
+
+window.openProjector = function(id) {
+  const q = getAllQuestions().find(x => x.id === id);
+  if (!q) return;
+  activeProjQuestion = q;
+  const eqHtml = q.equation ? `<div class="equation-box"><span class="equation-label">Equation Given</span>${q.equation}</div>` : '';
+  const ansHtml = (q.answer || []).map(a => `<li>${a}</li>`).join('');
+  document.getElementById('proj-card-content').innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+      <span class="badge b-strand" style="font-size:0.85rem; padding:4px 10px;">${q.strand}</span>
+      <span class="badge ${discBadgeClass(q.discipline)}" style="font-size:0.85rem; padding:4px 10px;">${q.discipline}</span>
+      <span class="badge b-year" style="font-size:0.85rem; padding:4px 10px;">${q.year}</span>
+      <span style="font-weight:700; color:var(--text-muted);">${q.subStrand}</span>
+    </div>
+    <div class="proj-q">${eqHtml}${q.question}</div>
+    ${q.starter ? `<div class="proj-starter" id="proj-starter-box" style="display:none;"><strong>Sentence Starter:</strong> ${q.starter}</div>` : ''}
+    <div class="proj-answer" id="proj-answer-box" style="display:none;">
+      <strong style="color:var(--red-bright);">Mark Scheme / Model Answer:</strong>
+      <ul class="ms-list" style="margin-top:0.5rem;">${ansHtml}</ul>
+      ${q.misconception ? `<div class="misconception-box" style="font-size:1rem;"><strong>Teacher Note:</strong> ${q.misconception}</div>` : ''}
+    </div>
+  `;
+  document.getElementById('proj-toggle-answer').textContent = 'Show Mark Scheme';
+  document.getElementById('projector-overlay').classList.add('open');
+};
+
+document.getElementById('proj-toggle-starter').addEventListener('click', () => {
+  const el = document.getElementById('proj-starter-box');
+  if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+});
+document.getElementById('proj-toggle-answer').addEventListener('click', (e) => {
+  const el = document.getElementById('proj-answer-box');
+  if (!el) return;
+  const showing = el.style.display !== 'none';
+  el.style.display = showing ? 'none' : 'block';
+  e.target.textContent = showing ? 'Show Mark Scheme' : 'Hide Mark Scheme';
+});
+document.getElementById('proj-close').addEventListener('click', () => {
+  stopTimer();
+  document.getElementById('projector-overlay').classList.remove('open');
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    stopTimer();
+    document.getElementById('projector-overlay').classList.remove('open');
+    closeModals();
+  }
+});
+
+// Glossary
+function renderGlossary() {
+  const q = document.getElementById('glossary-search').value.trim().toLowerCase();
+  const s = document.getElementById('glossary-strand').value;
+  const list = GLOSSARY_TERMS.filter(t => {
+    const matchS = s === 'ALL' || t.strand === s;
+    const matchQ = !q || t.term.toLowerCase().includes(q) || t.def.toLowerCase().includes(q);
+    return matchS && matchQ;
+  });
+  document.getElementById('glossary-count').textContent = `${list.length} key term${list.length === 1 ? '' : 's'}`;
+  document.getElementById('glossary-container').innerHTML = list.map((t, i) => `
+    <div class="term-card ${quickTestMode ? 'test-hidden' : ''}" onclick="this.classList.toggle('test-hidden')">
+      <div class="term-head">
+        <div class="term-title">${t.term}</div>
+        <span class="badge b-strand">${t.strand}</span>
+      </div>
+      <div class="term-def">${t.def}</div>
+    </div>
+  `).join('');
+}
+document.getElementById('glossary-search').addEventListener('input', renderGlossary);
+document.getElementById('glossary-strand').addEventListener('change', renderGlossary);
+document.getElementById('btn-test-mode').addEventListener('click', (e) => {
+  quickTestMode = !quickTestMode;
+  e.target.textContent = `Quick Test Mode: ${quickTestMode ? 'ON' : 'OFF'}`;
+  renderGlossary();
+});
+
+// My DIN Pack View
+function getPackQuestions() {
+  const all = getAllQuestions();
+  return dinPackIds.map(id => all.find(q => q.id === id)).filter(Boolean);
+}
+function renderDinPack() {
+  const items = getPackQuestions();
+  const container = document.getElementById('pack-container');
+  if (items.length === 0) {
+    container.innerHTML = `<div class="pack-empty"><h3>Your DIN Pack is empty</h3><p>Click <strong>+ DIN Pack</strong> on any question card in the Question Generator to build a custom worksheet.</p></div>`;
+    return;
+  }
+  container.innerHTML = items.map((q, idx) => `
+    <div class="pack-item">
+      <div style="flex:1;">
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.4rem;">
+          <strong>#${idx + 1}</strong>
+          <span class="badge b-strand">${q.strand}</span>
+          <span class="badge ${discBadgeClass(q.discipline)}">${q.discipline}</span>
+          <span class="badge b-year">${q.year}</span>
+          <span style="font-size:0.8rem; color:var(--text-muted);">${q.subStrand}</span>
+        </div>
+        <div style="font-size:0.92rem;">${q.equation ? `<em>[Equation: ${q.equation}]</em> ` : ''}${q.question}</div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-sm" onclick="movePack(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
+        <button class="btn btn-sm" onclick="movePack(${idx}, 1)" ${idx === items.length - 1 ? 'disabled' : ''}>↓</button>
+        <button class="btn btn-sm btn-red" onclick="togglePack('${q.id}')">Remove</button>
+      </div>
+    </div>
+  `).join('');
+}
+window.movePack = function(idx, dir) {
+  const target = idx + dir;
+  if (target < 0 || target >= dinPackIds.length) return;
+  [dinPackIds[idx], dinPackIds[target]] = [dinPackIds[target], dinPackIds[idx]];
+  localStorage.setItem('sr_tws_din_pack', JSON.stringify(dinPackIds));
+  renderDinPack();
+};
+document.getElementById('btn-clear-pack').addEventListener('click', () => {
+  dinPackIds = [];
+  localStorage.setItem('sr_tws_din_pack', '[]');
+  updateBadges();
+  renderDinPack();
+  renderCards();
+  showToast('DIN Pack cleared');
+});
+
+// Word & PDF Exports
+function buildExportHtml(items, mode) {
+  const isMS = mode === 'markscheme';
+  const title = isMS ? "St Romero's Science Department — TWS Mark Scheme" : "St Romero's Science Department — Do It Now / TWS Practice";
+  let body = `
+    <div class="p-header">
+      <h1>${title}</h1>
+      ${isMS ? '<p style="font-size:10pt;"><strong>Teacher Copy — Model Answers &amp; Misconception Notes</strong></p>' : `
+      <div class="p-meta">
+        <span><strong>Name:</strong> ___________________________</span>
+        <span><strong>Class:</strong> ____________</span>
+        <span><strong>Date:</strong> ____________</span>
+      </div>`}
+    </div>`;
+
+  items.forEach((q, i) => {
+    const eq = q.equation ? `<div class="p-eq">Equation Given: ${q.equation}</div>` : '';
+    body += `<div class="p-qblock">`;
+    body += `<div class="p-qmeta">Question ${i + 1} | ${q.strand} — ${q.subStrand} | ${q.discipline} (${q.year})</div>`;
+    body += `<div class="p-qtext">${eq}${q.question}</div>`;
+    if (!isMS) {
+      if (q.starter) body += `<div style="font-size:9.5pt; font-style:italic; margin-bottom:6px;">Hint / Sentence Starter: ${q.starter}</div>`;
+      body += `<div class="p-lines"><div class="p-line"></div><div class="p-line"></div><div class="p-line"></div><div class="p-line"></div></div>`;
+    } else {
+      body += `<div><strong>Model Answer / Mark Points:</strong><ul>${(q.answer || []).map(a => `<li>${a}</li>`).join('')}</ul></div>`;
+      if (q.misconception) body += `<div style="margin-top:6px; padding:6px 8px; border:1px solid #000; font-size:9.5pt;"><strong>Teacher Note / Common Misconception:</strong> ${q.misconception}</div>`;
+    }
+    body += `</div>`;
+  });
+  return body;
+}
+
+window.exportSet = function(items, mode, format) {
+  if (!items || items.length === 0) { showToast('No questions to export!'); return; }
+  const content = buildExportHtml(items, mode);
+  if (format === 'pdf') {
+    document.getElementById('print-container').innerHTML = content;
+    window.print();
+  } else {
+    const wordDoc = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+      <head><meta charset="utf-8"><title>St Romeros TWS Export</title>
+      <style>
+        body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #000; }
+        .p-header { border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 14px; }
+        h1 { font-size: 16pt; margin: 0 0 6px; }
+        .p-qblock { margin-bottom: 16px; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+        .p-qmeta { font-size: 9pt; font-weight: bold; color: #333; margin-bottom: 4px; }
+        .p-eq { border: 1px solid #000; padding: 5px; font-weight: bold; margin: 5px 0; }
+        .p-line { border-bottom: 1px dotted #555; height: 22px; }
+        table.mini-table { border-collapse: collapse; margin: 6px 0; }
+        table.mini-table th, table.mini-table td { border: 1px solid #000; padding: 4px 8px; }
+      </style></head><body>${content}</body></html>`;
+    const blob = new Blob(['\ufeff', wordDoc], { type: 'application/msword' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `St_Romeros_TWS_${mode === 'markscheme' ? 'MarkScheme' : 'Worksheet'}.doc`;
+    a.click();
+    showToast(`Downloaded Word ${mode === 'markscheme' ? 'Mark Scheme' : 'Worksheet'} (.doc)`);
+  }
+};
+
+window.exportPack = function(mode, format) {
+  exportSet(getPackQuestions(), mode, format);
+};
+
+// Modals
+window.closeModals = function() {
+  document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+};
+document.getElementById('open-add-modal').addEventListener('click', () => document.getElementById('add-modal').classList.add('open'));
+document.getElementById('open-json-modal').addEventListener('click', () => {
+  renderLoadedPacks();
+  document.getElementById('json-modal').classList.add('open');
+});
+
+// Add Custom Question
+document.getElementById('add-q-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const newQ = {
+    id: 'CUST-' + Date.now().toString().slice(-5),
+    strand: document.getElementById('new-strand').value,
+    subStrand: document.getElementById('new-substrand').value,
+    discipline: document.getElementById('new-discipline').value,
+    year: document.getElementById('new-year').value,
+    equation: document.getElementById('new-equation').value.trim() || undefined,
+    question: document.getElementById('new-question').value.trim(),
+    starter: document.getElementById('new-starter').value.trim(),
+    answer: document.getElementById('new-answer').value.split('\n').map(s => s.trim()).filter(Boolean),
+    misconception: document.getElementById('new-misconception').value.trim()
+  };
+  let myPack = customPacks.find(p => p.packName === 'Teacher Custom Questions');
+  if (!myPack) {
+    myPack = { packName: 'Teacher Custom Questions', questions: [] };
+    customPacks.push(myPack);
+  }
+  myPack.questions.push(newQ);
+  localStorage.setItem('sr_tws_custom_packs', JSON.stringify(customPacks));
+  e.target.reset();
+  closeModals();
+  updateBadges();
+  generateQuestions();
+  showToast('Custom question saved to your bank!');
+});
+
+// JSON Pack Manager
+function importJsonData(rawText) {
+  try {
+    const parsed = JSON.parse(rawText);
+    const qs = Array.isArray(parsed) ? parsed : parsed.questions;
+    if (!Array.isArray(qs) || qs.length === 0) throw new Error('No questions array found.');
+    const packName = (!Array.isArray(parsed) && parsed.packName) ? parsed.packName : `Imported Pack (${qs.length} Qs)`;
+    const normalized = qs.map((q, i) => ({
+      id: q.id || `IMP-${Date.now()}-${i}`,
+      strand: q.strand || 'Strand 1',
+      subStrand: q.subStrand || 'Critical Thinking & Media Literacy',
+      discipline: q.discipline || 'General',
+      year: q.year || 'Year 8',
+      equation: q.equation || undefined,
+      question: q.question || '',
+      starter: q.starter || '',
+      answer: Array.isArray(q.answer) ? q.answer : [String(q.answer || '')],
+      misconception: q.misconception || ''
+    }));
+    customPacks.push({ packName, questions: normalized });
+    localStorage.setItem('sr_tws_custom_packs', JSON.stringify(customPacks));
+    updateBadges();
+    renderLoadedPacks();
+    generateQuestions();
+    showToast(`Imported "${packName}" (${normalized.length} questions)!`);
+  } catch (err) {
+    alert('Invalid JSON format: ' + err.message);
+  }
+}
+
+function renderLoadedPacks() {
+  const el = document.getElementById('loaded-packs-list');
+  if (customPacks.length === 0) {
+    el.innerHTML = 'No custom or imported packs loaded yet.';
+    return;
+  }
+  el.innerHTML = customPacks.map((p, i) => `
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:0.45rem 0; border-bottom:1px solid var(--border-color);">
+      <span><strong>${p.packName}</strong> (${p.questions.length} questions)</span>
+      <button class="btn btn-sm btn-red" onclick="deletePack(${i})">Remove</button>
+    </div>
+  `).join('');
+}
+window.deletePack = function(idx) {
+  customPacks.splice(idx, 1);
+  localStorage.setItem('sr_tws_custom_packs', JSON.stringify(customPacks));
+  updateBadges();
+  renderLoadedPacks();
+  generateQuestions();
+  showToast('Pack removed');
+};
+
+const dropZone = document.getElementById('json-drop-zone');
+const fileInput = document.getElementById('json-file-input');
+dropZone.addEventListener('click', () => fileInput.click());
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  if (e.dataTransfer.files[0]) {
+    const reader = new FileReader();
+    reader.onload = ev => importJsonData(ev.target.result);
+    reader.readAsText(e.dataTransfer.files[0]);
+  }
+});
+fileInput.addEventListener('change', e => {
+  if (e.target.files[0]) {
+    const reader = new FileReader();
+    reader.onload = ev => importJsonData(ev.target.result);
+    reader.readAsText(e.target.files[0]);
+    fileInput.value = '';
+  }
+});
+document.getElementById('btn-import-paste').addEventListener('click', () => {
+  const txt = document.getElementById('json-paste').value.trim();
+  if (txt) { importJsonData(txt); document.getElementById('json-paste').value = ''; }
+});
+
+function downloadJson(obj, filename) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+document.getElementById('btn-exp-full').addEventListener('click', () => downloadJson({ packName: "St Romero's Full TWS Bank", questions: getAllQuestions() }, 'st_romeros_full_bank.json'));
+document.getElementById('btn-exp-pack').addEventListener('click', () => downloadJson({ packName: "St Romero's DIN Pack", questions: getPackQuestions() }, 'st_romeros_din_pack.json'));
+document.getElementById('btn-exp-tpl').addEventListener('click', () => downloadJson({
+  packName: "My New TWS Pack",
+  questions: [{
+    id: "PACK-01",
+    strand: "Strand 1",
+    subStrand: "Critical Thinking & Media Literacy",
+    discipline: "Biology",
+    year: "Year 8",
+    equation: "",
+    question: "Write your question here...",
+    starter: "Write an optional KS3 sentence starter...",
+    answer: ["Mark point 1", "Mark point 2"],
+    misconception: "Common student misconception..."
+  }]
+}, 'st_romeros_pack_template.json'));
+
+// Filter Listeners
+['filter-strand', 'filter-discipline', 'filter-year', 'filter-source'].forEach(id => {
+  document.getElementById(id).addEventListener('change', generateQuestions);
+});
+document.getElementById('btn-generate').addEventListener('click', generateQuestions);
+
+// Boot
+initTheme();
+updateBadges();
+generateQuestions();
+renderGlossary();
+</script>
+</body>
+</html>
