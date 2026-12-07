@@ -239,7 +239,7 @@
   }
   .flashcard-wrap {
     perspective: 1200px;
-    min-height: 440px;
+    min-height: 455px;
     display: flex;
     flex-direction: column;
   }
@@ -258,7 +258,22 @@
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     display: flex; flex-direction: column; overflow: hidden;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color 0.15s, box-shadow 0.15s, opacity 0.2s, filter 0.2s, background 0.2s;
+  }
+  .flashcard-wrap.used .card-face {
+    background: #E4E4E7;
+    border-top-color: #71717A;
+    opacity: 0.66;
+    filter: grayscale(0.55);
+  }
+  [data-theme="dark"] .flashcard-wrap.used .card-face {
+    background: #121215;
+    border-top-color: #52525B;
+    opacity: 0.62;
+    filter: grayscale(0.55);
+  }
+  .flashcard-wrap.used:hover .card-face {
+    opacity: 0.84;
   }
   .flashcard-wrap.selected .card-face {
     border-color: var(--red-bright);
@@ -268,30 +283,41 @@
   [data-theme="dark"] .card-back { border-top-color: #F4F4F5; }
 
   .card-header {
-    padding: 0.75rem 0.95rem 0.55rem;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 0.35rem; border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem 0.95rem 0.6rem;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 0.55rem; border-bottom: 1px solid var(--border-color);
     background: var(--bg-surface-2);
   }
+  .card-header-left {
+    display: flex; flex-direction: column; gap: 0.3rem; flex: 1; min-width: 0;
+  }
   .card-badges {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; flex: 1;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
+  }
+  .card-ticks-col {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.32rem;
+    flex-shrink: 0;
   }
 
-  /* Top-Right Card Selection Tick */
-  .select-tick-btn {
+  /* Top-Right Card Selection & Used Ticks */
+  .select-tick-btn, .used-tick-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: flex-start;
     gap: 0.35rem;
-    padding: 0.28rem 0.65rem;
+    padding: 0.25rem 0.62rem;
     border-radius: 999px;
     border: 1.5px solid var(--border-color);
     background: var(--bg-surface);
     color: var(--text-muted);
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 800;
     cursor: pointer;
     transition: all 0.15s;
-    flex-shrink: 0;
+    white-space: nowrap;
   }
   .select-tick-btn:hover {
     border-color: var(--red-bright);
@@ -300,6 +326,15 @@
   .select-tick-btn.checked {
     background: var(--red-bright);
     border-color: var(--red-bright);
+    color: #FFFFFF;
+  }
+  .used-tick-btn:hover {
+    border-color: #52525B;
+    color: var(--text-main);
+  }
+  .used-tick-btn.checked {
+    background: #52525B;
+    border-color: #52525B;
     color: #FFFFFF;
   }
   .tick-box {
@@ -552,6 +587,7 @@
     <div class="header-actions">
       <button class="hdr-action-btn primary" id="open-add-modal">+ Add Question</button>
       <button class="hdr-action-btn" id="open-json-modal">Import / Export Packs</button>
+      <button class="hdr-action-btn" id="btn-reset-used" title="Clear all 'Used with class' markers for a new class or academic year">Reset all used Qs</button>
       <button class="hdr-action-btn" id="theme-toggle" title="Toggle Light/Dark Mode">Dark Mode</button>
     </div>
   </div>
@@ -768,7 +804,8 @@
       <button class="hdr-action-btn" id="timer-reset-5">5m</button>
       <button class="hdr-action-btn" id="timer-reset-3">3m</button>
     </div>
-    <div style="display:flex; gap:0.5rem;">
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button class="hdr-action-btn" id="proj-toggle-used" title="Mark or unmark this question as used with class">Used with class</button>
       <button class="hdr-action-btn" id="proj-toggle-starter">Sentence Starter</button>
       <button class="hdr-action-btn primary" id="proj-toggle-answer">Show Mark Scheme</button>
       <button class="hdr-action-btn" id="proj-close">Close (Esc)</button>
@@ -913,6 +950,7 @@ const GLOSSARY_TERMS = [{"term": "Bias", "strand": "Strand 1", "def": "A prejudi
 let customPacks = JSON.parse(localStorage.getItem('sr_tws_custom_packs') || '[]');
 let dinPackIds = JSON.parse(localStorage.getItem('sr_tws_din_pack') || '[]');
 let selectedIds = new Set();
+let usedIds = new Set(JSON.parse(localStorage.getItem('sr_tws_used_qs') || '[]'));
 let seenIds = new Set();
 let displayMode = 'browse'; // 'browse' (all matching) or 'random'
 let currentDisplayed = [];
@@ -1045,24 +1083,33 @@ function renderCards() {
   container.innerHTML = currentDisplayed.map(q => {
     const inPack = dinPackIds.includes(q.id);
     const isSel = selectedIds.has(q.id);
+    const isUsed = usedIds.has(q.id);
     const eqHtml = q.equation ? `<div class="equation-box"><span class="equation-label">Equation Given</span>${q.equation}</div>` : '';
     const ansHtml = (q.answer || []).map(a => `<li>${a}</li>`).join('');
     return `
-      <div class="flashcard-wrap ${isSel ? 'selected' : ''}" id="wrap-${q.id}">
+      <div class="flashcard-wrap ${isSel ? 'selected' : ''} ${isUsed ? 'used' : ''}" id="wrap-${q.id}">
         <div class="flashcard" id="fc-${q.id}">
           <!-- FRONT -->
           <div class="card-face card-front">
             <div class="card-header">
-              <div class="card-badges">
-                <span class="badge b-strand">${q.strand}</span>
-                <span class="badge ${discBadgeClass(q.discipline)}">${q.discipline}</span>
-                <span class="badge b-year">${q.year}</span>
+              <div class="card-header-left">
+                <div class="card-badges">
+                  <span class="badge b-strand">${q.strand}</span>
+                  <span class="badge ${discBadgeClass(q.discipline)}">${q.discipline}</span>
+                  <span class="badge b-year">${q.year}</span>
+                </div>
+                <div class="b-sub">${q.subStrand}</div>
               </div>
-              <button type="button" class="select-tick-btn ${isSel ? 'checked' : ''}" onclick="toggleSelect('${q.id}')" title="Tick to select this question for a custom worksheet">
-                <span class="tick-box">${isSel ? '✓' : ''}</span>
-                <span>${isSel ? 'Selected' : 'Select'}</span>
-              </button>
-              <div class="b-sub">${q.subStrand}</div>
+              <div class="card-ticks-col">
+                <button type="button" class="select-tick-btn ${isSel ? 'checked' : ''}" onclick="toggleSelect('${q.id}')" title="Tick to select this question for a custom worksheet">
+                  <span class="tick-box">${isSel ? '✓' : ''}</span>
+                  <span>${isSel ? 'Selected' : 'Select'}</span>
+                </button>
+                <button type="button" class="used-tick-btn ${isUsed ? 'checked' : ''}" onclick="toggleUsed('${q.id}')" title="Tick once used live with a class — greys out this card so you can spot it next time">
+                  <span class="tick-box">${isUsed ? '✓' : ''}</span>
+                  <span>Used with class</span>
+                </button>
+              </div>
             </div>
             <div class="card-body">
               ${eqHtml}
@@ -1085,15 +1132,23 @@ function renderCards() {
           <!-- BACK -->
           <div class="card-face card-back">
             <div class="card-header">
-              <div class="card-badges">
-                <span class="badge b-year">MARK SCHEME</span>
-                <span class="badge b-strand">${q.id}</span>
+              <div class="card-header-left">
+                <div class="card-badges">
+                  <span class="badge b-year">MARK SCHEME</span>
+                  <span class="badge b-strand">${q.id}</span>
+                </div>
+                <div class="b-sub">${q.subStrand} (${q.year})</div>
               </div>
-              <button type="button" class="select-tick-btn ${isSel ? 'checked' : ''}" onclick="toggleSelect('${q.id}')">
-                <span class="tick-box">${isSel ? '✓' : ''}</span>
-                <span>${isSel ? 'Selected' : 'Select'}</span>
-              </button>
-              <div class="b-sub">${q.subStrand} (${q.year})</div>
+              <div class="card-ticks-col">
+                <button type="button" class="select-tick-btn ${isSel ? 'checked' : ''}" onclick="toggleSelect('${q.id}')" title="Tick to select this question for a custom worksheet">
+                  <span class="tick-box">${isSel ? '✓' : ''}</span>
+                  <span>${isSel ? 'Selected' : 'Select'}</span>
+                </button>
+                <button type="button" class="used-tick-btn ${isUsed ? 'checked' : ''}" onclick="toggleUsed('${q.id}')" title="Tick once used live with a class — greys out this card so you can spot it next time">
+                  <span class="tick-box">${isUsed ? '✓' : ''}</span>
+                  <span>Used with class</span>
+                </button>
+              </div>
             </div>
             <div class="card-body">
               <strong>Model Answer / Mark Points:</strong>
@@ -1109,6 +1164,47 @@ function renderCards() {
       </div>`;
   }).join('');
 }
+
+// Used With Class Tracking (persists in localStorage)
+function updateUsedUI() {
+  const btn = document.getElementById('btn-reset-used');
+  if (btn) {
+    btn.textContent = usedIds.size > 0 ? `Reset all used Qs (${usedIds.size})` : 'Reset all used Qs';
+  }
+  const projBtn = document.getElementById('proj-toggle-used');
+  if (projBtn && activeProjQuestion) {
+    const isUsed = usedIds.has(activeProjQuestion.id);
+    projBtn.textContent = isUsed ? '✓ Used with class' : 'Used with class';
+    projBtn.classList.toggle('primary', isUsed);
+  }
+}
+
+window.toggleUsed = function(id) {
+  if (usedIds.has(id)) {
+    usedIds.delete(id);
+    showToast('Unmarked as used with class');
+  } else {
+    usedIds.add(id);
+    showToast('Marked as used with class');
+  }
+  localStorage.setItem('sr_tws_used_qs', JSON.stringify(Array.from(usedIds)));
+  updateUsedUI();
+  renderCards();
+};
+
+document.getElementById('btn-reset-used').addEventListener('click', () => {
+  if (usedIds.size === 0) {
+    showToast('No questions are currently marked as used.');
+    return;
+  }
+  if (confirm(`Reset all ${usedIds.size} 'Used with class' question${usedIds.size === 1 ? '' : 's'}? This will un-grey all cards for a new class or academic year.`)) {
+    usedIds.clear();
+    localStorage.setItem('sr_tws_used_qs', '[]');
+    updateUsedUI();
+    renderCards();
+    showToast('All used questions have been reset.');
+  }
+});
 
 // Individual Card Selection Logic
 window.toggleSelect = function(id) {
@@ -1283,8 +1379,13 @@ window.openProjector = function(id) {
     </div>
   `;
   document.getElementById('proj-toggle-answer').textContent = 'Show Mark Scheme';
+  updateUsedUI();
   document.getElementById('projector-overlay').classList.add('open');
 };
+
+document.getElementById('proj-toggle-used').addEventListener('click', () => {
+  if (activeProjQuestion) toggleUsed(activeProjQuestion.id);
+});
 
 document.getElementById('proj-toggle-starter').addEventListener('click', () => {
   const el = document.getElementById('proj-starter-box');
@@ -1649,6 +1750,7 @@ document.getElementById('filter-keyword').addEventListener('input', updateDispla
 initTheme();
 updateBadges();
 updateSelectionUI();
+updateUsedUI();
 updateDisplay();
 renderGlossary();
 </script>
